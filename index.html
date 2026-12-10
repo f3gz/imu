@@ -12,24 +12,14 @@
     box-sizing: border-box;
 }
 
-html, body {
-    width: 100%;
-    min-height: 100%;
-}
-
 body {
-    background: #050505;
+    min-height: 100vh;
+    background: radial-gradient(circle, #202020, #050505 75%);
     color: white;
     font-family: Arial, sans-serif;
-}
-
-#launcher {
-    min-height: 100vh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(circle, #202020, #050505 75%);
     text-align: center;
 }
 
@@ -46,33 +36,16 @@ body {
     letter-spacing: 5px;
 }
 
-.loader {
-    width: 38px;
-    height: 38px;
-    border: 3px solid #292929;
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-top: 38px;
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 .launch {
-    display: inline-block;
     margin-top: 40px;
     padding: 18px 45px;
+    border: none;
     background: white;
     color: black;
-    text-decoration: none;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
-    transition: 0.2s;
+    cursor: pointer;
 }
 
 .launch:active {
@@ -91,27 +64,57 @@ body {
 
 <body>
 
-<div id="launcher">
-
+<main>
     <div class="logo">F3GZ</div>
-
     <div class="subtitle">GAMES PORTAL</div>
 
-    <div class="loader"></div>
-
-    <a
-        class="launch"
-        href="https://gamesimu.com/"
-        target="_blank"
-        rel="noopener noreferrer">
+    <button class="launch" onclick="launchGames()">
         LAUNCH GAMESIMU
-    </a>
+    </button>
+</main>
 
-    <div class="footer">
-        F3GZ GAMING EXPERIENCE
-    </div>
+<div class="footer">F3GZ GAMING EXPERIENCE</div>
 
-</div>
+<script>
+function launchGames() {
+    const gameTab = window.open("about:blank", "_blank");
+
+    if (!gameTab) {
+        alert("Popup blocked. Allow popups for this website and try again.");
+        return;
+    }
+
+    gameTab.document.open();
+    gameTab.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Loading Gamesimu...</title>
+            <style>
+                body {
+                    background: #050505;
+                    color: white;
+                    font-family: Arial, sans-serif;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 100vh;
+                    margin: 0;
+                }
+            </style>
+        </head>
+        <body>
+            <h3>Loading Gamesimu...</h3>
+        </body>
+        </html>
+    `);
+    gameTab.document.close();
+
+    setTimeout(function() {
+        gameTab.location.replace("https://gamesimu.com/");
+    }, 500);
+}
+</script>
 
 </body>
 </html>
