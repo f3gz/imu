@@ -50,11 +50,11 @@ body[data-theme="blue"]{--bg:#0b0e14;--panel:#141b27;--panel2:#1c2737;--line:#2b
 </head>
 <body>
 <header><div class="logo">F3GZ <span>FINDER</span></div><nav>
-<button data-tab="home">Discover</button><button data-tab="announcements">News</button><button data-tab="chat">Chat</button><button data-tab="submit">Submit</button><button data-tab="admin">Admin</button><button id="themeToggle" type="button">Theme: Blue</button>
+<button data-tab="home">Discover</button><button data-tab="announcements">News</button><button data-tab="submit">Submit</button><button data-tab="admin">Admin</button><button id="themeToggle" type="button">Theme: Blue</button>
 </nav></header>
 <main>
 <section id="home" class="section active">
-<div class="hero"><h1>Find your next website.</h1><p>Explore websites shared with the F3GZ community.</p></div>
+<div class="hero"><h1>Find your next website.</h1><p>Explore servers shared with the F3GZ community.</p></div>
 <div class="panel"><div class="row"><input id="search" placeholder="Search websites..."><select id="category"><option value="">All categories</option><option>Games</option><option>Tools</option><option>Entertainment</option><option>Other</option></select></div>
 <div class="row" style="margin-top:10px"><button id="allSites">All</button><button id="featuredSites">Featured</button><button id="favoriteSites">Favorites</button><button id="recentSites">Recently visited</button></div></div>
 <h2>Websites</h2><div id="sites" class="grid"><div class="empty">Loading...</div></div>
@@ -65,7 +65,7 @@ body[data-theme="blue"]{--bg:#0b0e14;--panel:#141b27;--panel2:#1c2737;--line:#2b
 <div id="chatRoom" class="hidden"><div class="row"><strong id="chatAs"></strong><button id="changeName" class="fit">Change name</button></div><div id="messages" class="chatbox"></div><div class="row" style="margin-top:10px"><input id="chatText" maxlength="700" placeholder="Write a message..."><button id="sendChat" class="primary fit">Send</button></div></div><div id="chatStatus" class="status"></div></div>
 </section>
 <section id="submit" class="section"><div class="hero"><h1>Community submissions</h1><p>Suggest a website or report an issue.</p></div>
-<div class="panel"><h2>Suggest a website</h2><div class="field"><label>Name</label><input id="suggestName" maxlength="70"></div><div class="field"><label>URL</label><input id="suggestUrl" maxlength="300" placeholder="https://example.com"></div><div class="field"><label>Category</label><select id="suggestCategory"><option>Games</option><option>Tools</option><option>Entertainment</option><option>Other</option></select></div><div class="field"><label>Description</label><textarea id="suggestDescription" maxlength="300"></textarea></div><button class="primary" id="sendSuggestion">Submit suggestion</button><div id="suggestStatus" class="status"></div></div>
+<div class="panel"><h2>Suggest a server</h2><div class="field"><label>Name</label><input id="suggestName" maxlength="70"></div><div class="field"><label>URL</label><input id="suggestUrl" maxlength="300" placeholder="https://example.com"></div><div class="field"><label>Category</label><select id="suggestCategory"><option>Games</option><option>Tools</option><option>Entertainment</option><option>Other</option></select></div><div class="field"><label>Description</label><textarea id="suggestDescription" maxlength="300"></textarea></div><button class="primary" id="sendSuggestion">Submit suggestion</button><div id="suggestStatus" class="status"></div></div>
 <div class="panel"><h2>Report a problem</h2><div class="field"><label>Website (optional)</label><input id="reportSite" maxlength="100"></div><div class="field"><label>Issue type</label><select id="reportType"><option>Broken link</option><option>Unsafe or suspicious website</option><option>Incorrect information</option><option>Other</option></select></div><div class="field"><label>Details</label><textarea id="reportDetails" maxlength="1200"></textarea></div><button class="primary" id="sendReport">Send report</button><div id="reportStatus" class="status"></div></div>
 </section>
 <section id="admin" class="section"><div class="hero"><h1>Admin console</h1><p>Manage directory content and community submissions.</p></div>
@@ -73,9 +73,9 @@ body[data-theme="blue"]{--bg:#0b0e14;--panel:#141b27;--panel2:#1c2737;--line:#2b
 <div id="adminArea" class="hidden">
 <div class="panel"><div class="row"><h2>Admin controls</h2><button id="logoutAdmin" class="fit">Sign out</button></div><h3>Add website</h3>
 <div class="field"><label>Name</label><input id="newName" maxlength="70"></div><div class="field"><label>URL</label><input id="newUrl" maxlength="300" placeholder="https://example.com"></div><div class="field"><label>Category</label><select id="newCategory"><option>Games</option><option>Tools</option><option>Entertainment</option><option>Other</option></select></div><div class="field"><label>Description</label><textarea id="newDescription" maxlength="300"></textarea></div><div class="field"><label>Thumbnail (optional; saved in Firestore)</label><input id="newImage" type="file" accept="image/*"></div><label><input id="newFeatured" type="checkbox" style="width:auto"> Featured</label><br><button class="primary" id="addSite" style="margin-top:12px">Add website</button><div id="addStatus" class="status"></div></div>
-<div class="panel"><h2>Manage websites</h2><div id="adminSites">Loading...</div></div>
+<div class="panel"><h2>Manage servers</h2><div id="adminSites">Loading...</div></div>
 <div class="panel"><h2>Publish announcement</h2><div class="field"><label>Title</label><input id="newsTitle" maxlength="100"></div><div class="field"><label>Message</label><textarea id="newsText" maxlength="1500"></textarea></div><div class="field"><label>Category</label><select id="newsCategory"><option>Update</option><option>Maintenance</option><option>Important</option></select></div><label><input id="newsPinned" type="checkbox" style="width:auto"> Pin announcement</label><br><button class="primary" id="publishNews" style="margin-top:12px">Publish</button><div id="adminNews"></div></div>
-<div class="panel"><h2>Website suggestions</h2><div id="adminSuggestions">Loading...</div></div><div class="panel"><h2>Reports</h2><div id="adminReports">Loading...</div></div><div class="panel"><h2>Visitor activity</h2><div id="adminStats">Loading...</div></div>
+<div class="panel"><h2>Discord suggestions</h2><div id="adminSuggestions">Loading...</div></div><div class="panel"><h2>Reports</h2><div id="adminReports">Loading...</div></div><div class="panel"><h2>Visitor activity</h2><div id="adminStats">Loading...</div></div>
 </div></section>
 </main><footer>F3GZ Finder · Community-powered website directory</footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
