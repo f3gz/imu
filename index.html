@@ -2,32 +2,831 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>F3GZ Games Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>F3GZ | Web Finder</title>
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --bg:#090b10;
+    --panel:#11151d;
+    --panel2:#191f2b;
+    --border:#272e3b;
+    --text:#f4f6fa;
+    --muted:#8993a5;
+    --accent:#8b9cff;
 }
-html, body {
-    width: 100%;
-    height: 100%;
-    background: #050505;
-    overflow: hidden;
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    min-height:100vh;
 }
-iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
+
+button,input,select {font:inherit}
+
+header {
+    height:70px;
+    padding:0 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border);
+    background:#0b0e14;
+    position:sticky;
+    top:0;
+    z-index:5;
+}
+
+.logo {
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:5px;
+}
+
+.logo span {color:var(--accent)}
+
+.header-right {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.admin-toggle {
+    background:var(--panel2);
+    color:white;
+    border:1px solid var(--border);
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.layout {display:flex;min-height:calc(100vh - 70px)}
+
+.sidebar {
+    width:210px;
+    flex-shrink:0;
+    padding:25px 14px;
+    background:#0c0f15;
+    border-right:1px solid var(--border);
+}
+
+.side-title {
+    color:#626d80;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin:18px 10px 12px;
+}
+
+.nav-btn {
+    width:100%;
+    padding:13px 11px;
+    border:0;
+    border-radius:8px;
+    color:var(--muted);
+    background:transparent;
+    text-align:left;
+    cursor:pointer;
+    margin-bottom:5px;
+}
+
+.nav-btn:hover,.nav-btn.active {
+    background:#1a2030;
+    color:white;
+}
+
+main {
+    flex:1;
+    min-width:0;
+    max-width:1500px;
+    padding:35px 5%;
+}
+
+.hero {padding:25px 0 30px}
+
+.eyebrow {
+    color:var(--accent);
+    font-size:10px;
+    letter-spacing:3px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.hero h1 {
+    font-size:clamp(30px,5vw,48px);
+    letter-spacing:-2px;
+    margin-bottom:12px;
+}
+
+.hero p {
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.search {
+    width:100%;
+    max-width:700px;
+    margin-top:25px;
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--panel);
+    color:white;
+    outline:none;
+}
+
+.search:focus {border-color:var(--accent)}
+
+.admin-panel {
+    display:none;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px;
+    margin:10px 0 25px;
+}
+
+.admin-panel.show {display:block}
+
+.admin-panel h2 {
+    font-size:17px;
+    margin-bottom:16px;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+
+.form-grid input,.form-grid select {
+    width:100%;
+    min-width:0;
+    padding:13px;
+    background:#090d14;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    outline:none;
+}
+
+.primary {
+    background:var(--accent);
+    color:#090b10;
+    border:0;
+    border-radius:8px;
+    padding:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.secondary {
+    background:var(--panel2);
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:12px;
+    cursor:pointer;
+}
+
+.section-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:25px 0 17px;
+}
+
+.section-head h2 {font-size:18px}
+
+.count {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.categories {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:22px;
+}
+
+.category {
+    padding:9px 15px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    background:var(--panel);
+    color:var(--muted);
+    cursor:pointer;
+    font-size:12px;
+}
+
+.category.active,.category:hover {
+    background:#202943;
+    border-color:var(--accent);
+    color:white;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+    gap:14px;
+}
+
+.card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    transition:.2s;
+}
+
+.card:hover {
+    transform:translateY(-3px);
+    border-color:#566486;
+}
+
+.card-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.icon {
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    background:var(--panel2);
+    border-radius:10px;
+    font-size:22px;
+}
+
+.favorite {
+    background:none;
+    border:0;
+    color:#7b8495;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.favorite.saved {color:#ffc85b}
+
+.card h3 {
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.card p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.5;
+    min-height:36px;
+    overflow-wrap:anywhere;
+}
+
+.card-bottom {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-top:17px;
+}
+
+.tag {
+    color:var(--accent);
+    font-size:10px;
+    text-transform:uppercase;
+}
+
+.card-actions {
+    display:flex;
+    gap:6px;
+}
+
+.open-btn {
+    background:#e9edff;
+    color:#101522;
+    border:0;
+    border-radius:7px;
+    padding:9px 12px;
+    font-size:11px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.delete-btn {
+    background:#48252c;
+    color:#ffb8c0;
+    border:0;
+    border-radius:7px;
+    padding:9px;
+    font-size:11px;
+    cursor:pointer;
+}
+
+.empty {
+    grid-column:1/-1;
+    padding:35px;
+    text-align:center;
+    color:var(--muted);
+    background:var(--panel);
+    border-radius:12px;
+}
+
+.status {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:12px;
+}
+
+footer {
+    text-align:center;
+    padding:30px;
+    color:#566071;
+    font-size:10px;
+    border-top:1px solid var(--border);
+    margin-top:45px;
+}
+
+@media(max-width:700px) {
+    header {padding:0 15px}
+    .sidebar {width:62px;padding:20px 6px}
+    .side-title {display:none}
+    .nav-btn {
+        text-align:center;
+        font-size:0;
+        padding:15px 3px;
+    }
+    .nav-btn::first-letter {font-size:18px}
+    main {padding:22px 14px}
+    .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .card {padding:13px}
+    .form-grid {grid-template-columns:1fr}
+    .header-right {font-size:0}
+    .admin-toggle {font-size:11px}
 }
 </style>
 </head>
+
 <body>
-<iframe
-    src="https://gamesimu.com/"
-    title="Gamesimu">
-</iframe>
+
+<header>
+    <div class="logo">F3GZ<span>.</span></div>
+    <div class="header-right">
+        FIREBASE WEB DIRECTORY
+        <button class="admin-toggle" onclick="toggleAdmin()">
+            ADMIN
+        </button>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="side-title">DISCOVER</div>
+    <button class="nav-btn active" onclick="setPage('All',this)">⌂ Home</button>
+    <button class="nav-btn" onclick="setPage('Games',this)">🎮 Games</button>
+    <button class="nav-btn" onclick="setPage('Tools',this)">⚙ Tools</button>
+    <button class="nav-btn" onclick="setPage('Entertainment',this)">▶ Entertainment</button>
+
+    <div class="side-title">LIBRARY</div>
+    <button class="nav-btn" onclick="showFavorites(this)">★ Favorites</button>
+</aside>
+
+<main>
+
+<section class="hero">
+    <div class="eyebrow">F3GZ DISCOVERY NETWORK</div>
+    <h1>Discover the web.</h1>
+    <p>Find websites, explore games and launch your favorite destinations.</p>
+    <input class="search" id="search"
+        placeholder="Search websites..."
+        oninput="render()">
+</section>
+
+<section class="admin-panel" id="adminPanel">
+
+    <div id="loginArea">
+        <h2>Administrator login</h2>
+
+        <form id="loginForm" class="form-grid">
+            <input id="adminEmail" type="email"
+                placeholder="Admin email" required>
+            <input id="adminPassword" type="password"
+                placeholder="Password" required>
+            <button class="primary" type="submit">SIGN IN</button>
+        </form>
+    </div>
+
+    <div id="uploadArea" hidden>
+        <h2>Website management</h2>
+
+        <form id="uploadForm" class="form-grid">
+            <input id="siteName" placeholder="Website name" required>
+            <input id="siteUrl" placeholder="https://example.com" required>
+            <input id="siteDescription" placeholder="Description">
+            <input id="siteIcon" placeholder="Icon (example: 🌐)" value="🌐">
+
+            <select id="siteCategory">
+                <option>Games</option>
+                <option>Tools</option>
+                <option>Entertainment</option>
+                <option>Other</option>
+            </select>
+
+            <button class="primary" type="submit">PUBLISH WEBSITE</button>
+        </form>
+
+        <button class="secondary" onclick="logout()" style="margin-top:12px">
+            SIGN OUT
+        </button>
+    </div>
+
+    <div class="status" id="adminStatus"></div>
+</section>
+
+<div class="section-head">
+    <h2 id="sectionTitle">All websites</h2>
+    <span class="count" id="count">Connecting...</span>
+</div>
+
+<div class="categories">
+    <button class="category active" onclick="setCategory('All',this)">All</button>
+    <button class="category" onclick="setCategory('Games',this)">Games</button>
+    <button class="category" onclick="setCategory('Tools',this)">Tools</button>
+    <button class="category" onclick="setCategory('Entertainment',this)">Entertainment</button>
+    <button class="category" onclick="setCategory('Other',this)">Other</button>
+</div>
+
+<div class="grid" id="websiteGrid">
+    <div class="empty">Connecting to the F3GZ directory...</div>
+</div>
+
+<footer>F3GZ WEB FINDER · POWERED BY FIREBASE</footer>
+
+</main>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    deleteDoc,
+    doc,
+    getDocs,
+    onSnapshot,
+    serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+/* FIREBASE CONFIGURATION */
+const firebaseConfig = {
+    apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+    authDomain: "orbit-e6740.firebaseapp.com",
+    projectId: "orbit-e6740",
+    storageBucket: "orbit-e6740.firebasestorage.app",
+    messagingSenderId: "91306561959",
+    appId: "1:91306561959:web:f1a667fdb6cfe163a3a682",
+    measurementId: "G-2GJX1V0459"
+};
+
+/* CHANGE THIS TO YOUR ADMIN EMAIL */
+const ADMIN_EMAIL = "owner@example.com";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+let websites = [];
+let favorites = JSON.parse(
+    localStorage.getItem("f3gz_favorites") || "[]"
+);
+
+let currentCategory = "All";
+let currentPage = "All";
+let isAdmin = false;
+
+/* STARTER WEBSITES */
+const starterSites = [
+    {
+        name: "Gamesimu",
+        url: "https://gamesimu.com/",
+        description: "Discover browser games and online entertainment.",
+        category: "Games",
+        icon: "🎮"
+    },
+    {
+        name: "Grand Theft GTA",
+        url: "https://grandtheftgta.com/",
+        description: "Visit Grand Theft GTA.",
+        category: "Games",
+        icon: "🚗"
+    }
+];
+
+/* PUBLISH STARTER WEBSITES ON FIRST ADMIN LOGIN */
+async function seedWebsites() {
+    const snapshot = await getDocs(collection(db, "websites"));
+
+    if (!snapshot.empty) return;
+
+    for (const site of starterSites) {
+        await addDoc(collection(db, "websites"), {
+            ...site,
+            createdAt: serverTimestamp()
+        });
+    }
+}
+
+/* REAL-TIME FIRESTORE LISTENER */
+onSnapshot(
+    collection(db, "websites"),
+    snapshot => {
+        websites = snapshot.docs.map(item => ({
+            id: item.id,
+            ...item.data()
+        }));
+
+        render();
+    },
+    error => {
+        document.getElementById("websiteGrid").innerHTML =
+            '<div class="empty">Unable to load websites. Check your Firestore setup and rules.</div>';
+
+        document.getElementById("count").textContent = "Connection error";
+        console.error(error);
+    }
+);
+
+/* AUTHENTICATION */
+onAuthStateChanged(auth, async user => {
+    isAdmin = !!user &&
+        user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+    document.getElementById("loginArea").hidden = isAdmin;
+    document.getElementById("uploadArea").hidden = !isAdmin;
+
+    document.getElementById("adminStatus").textContent =
+        isAdmin ? "Administrator connected." :
+        user ? "Signed in, but this account is not the administrator." :
+        "Sign in with your administrator account to manage websites.";
+
+    if (isAdmin) {
+        try {
+            await seedWebsites();
+        } catch (error) {
+            console.error(error);
+            document.getElementById("adminStatus").textContent =
+                "Could not publish starter websites: " + error.message;
+        }
+    }
+
+    render();
+});
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+        alert("Login failed: " + error.message);
+    }
+});
+
+window.logout = async function() {
+    await signOut(auth);
+};
+
+window.toggleAdmin = function() {
+    document.getElementById("adminPanel").classList.toggle("show");
+};
+
+/* ADD WEBSITE TO FIRESTORE */
+document.getElementById("uploadForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!isAdmin) {
+        alert("Administrator access required.");
+        return;
+    }
+
+    const name = document.getElementById("siteName").value.trim();
+    let url = document.getElementById("siteUrl").value.trim();
+
+    if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+    }
+
+    try {
+        const parsed = new URL(url);
+
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+            throw new Error("Invalid website address.");
+        }
+    } catch {
+        alert("Enter a valid website address.");
+        return;
+    }
+
+    const site = {
+        name,
+        url,
+        description: document.getElementById("siteDescription").value.trim(),
+        icon: document.getElementById("siteIcon").value.trim() || "🌐",
+        category: document.getElementById("siteCategory").value,
+        createdAt: serverTimestamp()
+    };
+
+    try {
+        await addDoc(collection(db, "websites"), site);
+        event.target.reset();
+        document.getElementById("siteIcon").value = "🌐";
+        alert("Website published to the shared directory!");
+    } catch (error) {
+        alert("Could not publish: " + error.message);
+    }
+});
+
+/* DELETE WEBSITE */
+window.deleteWebsite = async function(id) {
+    if (!isAdmin) return;
+
+    if (!confirm("Delete this website from the directory?")) return;
+
+    try {
+        await deleteDoc(doc(db, "websites", id));
+    } catch (error) {
+        alert("Delete failed: " + error.message);
+    }
+};
+
+/* FAVORITES */
+window.toggleFavorite = function(id) {
+    favorites = favorites.includes(id)
+        ? favorites.filter(item => item !== id)
+        : [...favorites, id];
+
+    localStorage.setItem("f3gz_favorites", JSON.stringify(favorites));
+    render();
+};
+
+/* ABOUT:BLANK LAUNCHER */
+window.launchSite = function(id) {
+    const site = websites.find(item => item.id === id);
+    if (!site) return;
+
+    const tab = window.open("about:blank", "_blank");
+
+    if (!tab) {
+        alert("Allow pop-ups in your browser and try again.");
+        return;
+    }
+
+    tab.location.replace(site.url);
+};
+
+/* RENDER WEBSITE DIRECTORY */
+function escapeHTML(value = "") {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+window.render = function() {
+    const search = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    let results = [...websites];
+
+    if (currentPage === "Favorites") {
+        results = results.filter(site => favorites.includes(site.id));
+    } else if (currentCategory !== "All") {
+        results = results.filter(site => site.category === currentCategory);
+    }
+
+    if (search) {
+        results = results.filter(site =>
+            (site.name || "").toLowerCase().includes(search) ||
+            (site.description || "").toLowerCase().includes(search) ||
+            (site.category || "").toLowerCase().includes(search)
+        );
+    }
+
+    document.getElementById("count").textContent =
+        results.length + " websites";
+
+    const grid = document.getElementById("websiteGrid");
+
+    if (!results.length) {
+        grid.innerHTML =
+            '<div class="empty">No websites found.</div>';
+        return;
+    }
+
+    grid.innerHTML = results.map(site => `
+        <article class="card">
+            <div class="card-top">
+                <div class="icon">${escapeHTML(site.icon || "🌐")}</div>
+                <button class="favorite ${favorites.includes(site.id) ? "saved" : ""}"
+                    onclick="toggleFavorite('${site.id}')">
+                    ${favorites.includes(site.id) ? "★" : "☆"}
+                </button>
+            </div>
+
+            <h3>${escapeHTML(site.name)}</h3>
+            <p>${escapeHTML(site.description || "Explore this website.")}</p>
+
+            <div class="card-bottom">
+                <span class="tag">${escapeHTML(site.category || "Other")}</span>
+
+                <div class="card-actions">
+                    ${isAdmin ? `
+                        <button class="delete-btn"
+                            onclick="deleteWebsite('${site.id}')">DELETE</button>
+                    ` : ""}
+
+                    <button class="open-btn"
+                        onclick="launchSite('${site.id}')">OPEN ↗</button>
+                </div>
+            </div>
+        </article>
+    `).join("");
+};
+
+/* NAVIGATION */
+window.setCategory = function(category, button) {
+    currentPage = "All";
+    currentCategory = category;
+
+    document.querySelectorAll(".category").forEach(item =>
+        item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    document.getElementById("sectionTitle").textContent =
+        category === "All" ? "All websites" : category + " websites";
+
+    render();
+};
+
+window.setPage = function(category, button) {
+    currentPage = "All";
+    currentCategory = category;
+
+    document.querySelectorAll(".nav-btn").forEach(item =>
+        item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    document.getElementById("sectionTitle").textContent =
+        category === "All" ? "All websites" : category + " websites";
+
+    render();
+};
+
+window.showFavorites = function(button) {
+    currentPage = "Favorites";
+    currentCategory = "All";
+
+    document.querySelectorAll(".nav-btn").forEach(item =>
+        item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    document.getElementById("sectionTitle").textContent = "Your favorites";
+    render();
+};
+</script>
+
 </body>
-</html>
+    </html>
