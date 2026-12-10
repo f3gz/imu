@@ -1,134 +1,117 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F3GZ | Games Portal</title>
 
-\<html lang="en"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<meta name="theme-color" content="#050505"> \<title>F3GZ | Games Portal\</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-\<style> \* {     margin: 0;     padding: 0;     box-sizing: border-box; }  html, body {     width: 100%;     height: 100%;     overflow: hidden; }  body {     background: #050505;     color: white;     font-family: Arial, sans-serif; }  #launcher {     position: fixed;     inset: 0;     display: flex;     flex-direction: column;     align-items: center;     justify-content: center;     background: radial-gradient(circle, #202020, #050505 75%); }  .logo {     font-size: 48px;     font-weight: 900;     letter-spacing: 12px; }  .subtitle {     margin-top: 12px;     color: #777;     font-size: 11px;     letter-spacing: 5px; }  .loader {     width: 38px;     height: 38px;     border: 3px solid #292929;     border-top-color: white;     border-radius: 50%;     animation: spin 1s linear infinite;     margin-top: 38px; }  @keyframes spin {     to { transform: rotate(360deg); } }  .launch {     margin-top: 40px;     padding: 17px 45px;     background: white;     color: black;     border: none;     font-size: 12px;     font-weight: bold;     letter-spacing: 2px;     cursor: pointer; }  .launch\:active {     transform: scale(.96); }  #status {     color: #777;     font-size: 10px;     letter-spacing: 2px;     margin-top: 22px; }  #fallback {     display: none;     margin-top: 20px;     color: white;     font-size: 12px; }  #fallback a {     color: white; }  .footer {     position: absolute;     bottom: 25px;     color: #444;     font-size: 9px;     letter-spacing: 3px; } \</style>
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
 
-\</head>
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-\<body>
+#launcher {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #202020, #050505 75%);
+    text-align: center;
+}
 
-\<div id="launcher">
+.logo {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 12px;
+}
 
-```
-<div class="logo">F3GZ</div>
-<div class="subtitle">GAMES PORTAL</div>
+.subtitle {
+    margin-top: 12px;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 5px;
+}
 
-<div class="loader"></div>
+.loader {
+    width: 38px;
+    height: 38px;
+    border: 3px solid #292929;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-top: 38px;
+}
 
-<button type="button" class="launch" id="launchButton">
-    LAUNCH GAMESIMU
-</button>
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
 
-<div id="status">SYSTEM READY</div>
+.launch {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 18px 45px;
+    background: white;
+    color: black;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.2s;
+}
 
-<div id="fallback">
-    Popup blocked.
-    <a href="https://gamesimu.com/" target="_blank" rel="noopener">
-        Open Gamesimu here
+.launch:active {
+    transform: scale(.96);
+}
+
+.footer {
+    position: fixed;
+    bottom: 25px;
+    color: #444;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="launcher">
+
+    <div class="logo">F3GZ</div>
+
+    <div class="subtitle">GAMES PORTAL</div>
+
+    <div class="loader"></div>
+
+    <a
+        class="launch"
+        href="https://gamesimu.com/"
+        target="_blank"
+        rel="noopener noreferrer">
+        LAUNCH GAMESIMU
     </a>
+
+    <div class="footer">
+        F3GZ GAMING EXPERIENCE
+    </div>
+
 </div>
 
-<div class="footer">F3GZ GAMING EXPERIENCE</div>
-```
-
-\</div>
-
-\<script>
-const button = document.getElementById("launchButton");
-const statusText = document.getElementById("status");
-const fallback = document.getElementById("fallback");
-
-button.addEventListener("click", function () {
-
-&#x20;   statusText.textContent = "OPENING NEW WINDOW\...";
-&#x20;   fallback.style.display = "none";
-&#x20;   button.disabled = true;
-
-&#x20;   // Must happen immediately inside the click event.
-&#x20;   const gameWindow = window\.open("about\:blank", "\_blank");
-
-&#x20;   if (!gameWindow) {
-&#x20;       statusText.textContent = "POPUP BLOCKED";
-&#x20;       fallback.style.display = "block";
-&#x20;       button.disabled = false;
-&#x20;       return;
-&#x20;   }
-
-&#x20;   try {
-&#x20;       gameWindow\.document.open();
-
-&#x20;       gameWindow\.document.write(\`
-&#x20;           \<!DOCTYPE html>
-&#x20;           \<html>
-&#x20;           \<head>
-&#x20;               \<title>F3GZ Games\</title>
-&#x20;               \<meta name="viewport"
-&#x20;               content="width=device-width, initial-scale=1">
-&#x20;               \<style>
-&#x20;                   \* { margin:0; padding:0; box-sizing\:border-box; }
-&#x20;                   body {
-&#x20;                       background:#050505;
-&#x20;                       color\:white;
-&#x20;                       height:100vh;
-&#x20;                       display\:flex;
-&#x20;                       align-items\:center;
-&#x20;                       justify-content\:center;
-&#x20;                       font-family\:Arial,sans-serif;
-&#x20;                   }
-&#x20;                   .loading {
-&#x20;                       text-align\:center;
-&#x20;                       letter-spacing:4px;
-&#x20;                       font-size:12px;
-&#x20;                   }
-&#x20;                   .spinner {
-&#x20;                       width:35px;
-&#x20;                       height:35px;
-&#x20;                       border:3px solid #292929;
-&#x20;                       border-top-color\:white;
-&#x20;                       border-radius:50%;
-&#x20;                       animation\:spin 1s linear infinite;
-&#x20;                       margin:25px auto;
-&#x20;                   }
-&#x20;                   @keyframes spin {
-&#x20;                       to { transform\:rotate(360deg); }
-&#x20;                   }
-&#x20;               \</style>
-
-```
-        </head>
-        <body>
-            <div class="loading">
-                <div>F3GZ GAMES</div>
-                <div class="spinner"></div>
-                <div>LOADING GAMESIMU</div>
-            </div>
-        </body>
-        </html>
-    `);
-
-    gameWindow.document.close();
-
-    statusText.textContent = "REDIRECTING TO GAMESIMU...";
-
-    // Navigate the newly opened tab.
-    setTimeout(function () {
-        if (!gameWindow.closed) {
-            gameWindow.location.replace(
-                "https://gamesimu.com/"
-            );
-        }
-    }, 700);
-
-} catch (error) {
-    statusText.textContent = "LAUNCH ERROR";
-    fallback.style.display = "block";
-    button.disabled = false;
-}
-```
-
-});
-\</script>
-
-\</body>
-\</html>
+</body>
+</html>
