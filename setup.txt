@@ -1,0 +1,17 @@
+( to fully set f3gz custom discovery ) 
+
+you must have a working host manager to run users and announcements & everything 
+else on the web + it's secured with no security it has open source unless connected 
+to an actual web + host -----
+
+$$ treat this open source code good 
+
+----- 
+1: copy index.html 
+2: copy js & python 
+3: download imgs 
+_---______---
+1: set up index.html 
+cannot load ... 
+
+branched '; xxxqodes
