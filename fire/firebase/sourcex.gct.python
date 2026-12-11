@@ -1,0 +1,13 @@
+// Generate a standard v4 UUID (works in modern browsers & Node.js)
+const uuid = crypto.randomUUID();
+console.log(uuid); // Example: "3b241101-e2bb-4255-8caf-4136c566a962"
+
+// Generate a custom-length secure random hex code
+function generateSecureHex(bytes = 8) {
+  const array = new Uint8Array(bytes);
+  crypto.getRandomValues(array);
+  return Array.from(array, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+console.log(generateSecureHex(8));  Example: "9f86d081884c7d65"
+// branched bin $f3gz + c++
