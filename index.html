@@ -133,8 +133,8 @@ h1,h2,h3,.logo,.hero-title{font-family:"Manrope","DM Sans",system-ui,sans-serif;
 .card-actions button{padding:8px 7px;font-size:12px;border-radius:9px;line-height:1.2;min-height:36px}
 .card-actions .fav-btn{flex:0 0 38px;padding:6px;font-size:19px}
 #f3gzToastHost{position:fixed;z-index:9999;top:14px;left:14px;width:min(360px,calc(100vw - 28px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.f3gz-toast{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #45404a;border-left:3px solid #e34b55;border-radius:12px;background:rgba(18,22,31,.97);color:#f7f8fb;box-shadow:0 12px 35px #0008;font-size:13px;font-weight:650;animation:f3gzToastIn .22s ease-out;backdrop-filter:blur(12px)}
-.f3gz-toast-mark{width:23px;height:23px;flex:0 0 23px;display:grid;place-items:center;border-radius:50%;background:#e34b5524;color:#ff9da4}
+.f3gz-toast{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--panel) 96%,transparent);color:var(--text);box-shadow:0 12px 35px #0008;font-size:13px;font-weight:650;animation:f3gzToastIn .22s ease-out;backdrop-filter:blur(12px)}
+.f3gz-toast-mark{width:23px;height:23px;flex:0 0 23px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
 .f3gz-toast.out{animation:f3gzToastOut .2s ease-in forwards}
 @keyframes f3gzToastIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
 @keyframes f3gzToastOut{to{opacity:0;transform:translateX(-12px)}}
