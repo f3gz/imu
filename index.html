@@ -327,6 +327,8 @@ button,input,textarea,select{font-family:"Plus Jakarta Sans","DM Sans",sans-seri
 @keyframes detailRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @media(max-width:560px){.trending-grid{grid-template-columns:1fr}.site-detail-backdrop{padding:10px}.site-detail-card{border-radius:20px;max-height:94svh}.site-detail-cover{height:180px}.site-detail-content{padding:19px}.card:hover{transform:none}}
 
+/* Keep per-listing description colors active on every card finish. */
+.card.card-style-metallic .cardbody>p,.card.card-style-pearlescent .cardbody>p{color:var(--card-description-color)!important}
 </style>
 </head>
 <body class="auth-locked">
