@@ -943,6 +943,33 @@ function renderOnlineMembers(snapshot){
     ?active.slice(0,16).map(u=>`<button type="button" class="online-user" onclick="openUserProfile('${u.uid}')" style="text-align:left;width:100%"><span class="online-dot" aria-hidden="true"></span><div style="min-width:0"><div class="online-user-name">${esc(u.username)}${u.uid===auth.currentUser?.uid?" (you)":""}</div><div class="online-user-meta">${u.activity?u.activity+" recent chat message"+(u.activity===1?"":"s"):"Online now"} · View profile</div></div></button>`).join("")
     :'<div class="empty" style="grid-column:1/-1;padding:16px">No one else is online right now. Be the first to say hello!</div>';
 }
+async function populateMemberRankSelect(profile){
+ const select=$("memberRankSelect");if(!select)return;
+ const snap=await db.collection("ranks").orderBy("createdAt","asc").get();
+ select.innerHTML='<option value="">No rank</option>'+snap.docs.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.data().name||"Unnamed rank")+'</option>').join("");
+ select.value=profile.rankId||"";
+}
+$("saveMemberRank").onclick=async()=>{
+ if(!isAdmin)return;
+ const uid=$("memberProfileModal").dataset.uid;if(!uid)return;
+ const id=$("memberRankSelect").value;
+ try{
+  let fields={rankId:"",rankName:"",rankIcon:"",rankColor:""};
+  if(id){
+   const snap=await db.collection("ranks").doc(id).get();
+   if(!snap.exists)throw new Error("That rank no longer exists.");
+   const rank=snap.data();
+   fields={rankId:id,rankName:String(rank.name||"").slice(0,32),rankIcon:String(rank.icon||""),rankColor:/^#[0-9a-f]{6}$/i.test(rank.color||"")?rank.color:""};
+   if(fields.rankIcon.length>150000)throw new Error("The icon is too large to assign.");
+  }
+  await db.collection("profiles").doc(uid).update(fields);
+  $("memberRankStatus").textContent="Rank saved.";toast("Member rank updated.");
+  const index=usersDirectoryCache.findIndex(u=>u.uid===uid);
+  if(index>=0)usersDirectoryCache[index]={...usersDirectoryCache[index],...fields};
+  if(usersDirectoryLoaded)renderUsersDropdown();
+  await openUserProfile(uid);
+ }catch(e){$("memberRankStatus").textContent="Could not save rank: "+e.message}
+};
 function closeMemberProfile(){$("memberProfileModal").classList.add("hidden");$("memberProfileEditor").classList.add("hidden");$("memberProfileStatus").textContent=""}
 window.closeMemberProfile=closeMemberProfile;
 window.toggleMemberProfileEditor=(show)=>{$("memberProfileEditor").classList.toggle("hidden",!show);if(show){$("editProfileDisplayName").focus()}};
@@ -958,7 +985,7 @@ window.openUserProfile=async uid=>{
     $("memberProfileBio").textContent=p.bio||"No bio yet.";
     $("memberProfileAvatar").src=p.avatar||("data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#29364a"/><text x="50" y="62" text-anchor="middle" font-size="42" fill="white" font-family="Arial">${username.charAt(0).toUpperCase()}</text></svg>`));
     $("memberProfileBanner").style.backgroundImage=p.banner?`url("${p.banner}")`:"linear-gradient(135deg,#263e60,#121a27)";
-    if(p.rank){$("memberProfileRank").textContent=String(p.rank);$("memberProfileRank").classList.remove("hidden")}
+    if(p.rankName||p.rank){$("memberProfileRank").innerHTML=(p.rankIcon?"<img src=\""+esc(p.rankIcon)+"\" alt=\"\" style=\"width:17px;height:17px;object-fit:contain;vertical-align:middle;margin-right:5px\">":"")+esc(String(p.rankName||p.rank));$("memberProfileRank").classList.remove("hidden")}if(isAdmin){$("memberProfileRankAdmin").classList.remove("hidden");await populateMemberRankSelect(p);$("memberRankStatus").textContent=""}else{$("memberProfileRankAdmin").classList.add("hidden")}
     if(own){$("editMemberProfile").classList.remove("hidden");$("editProfileDisplayName").value=p.displayName||"";$("editProfileBio").value=p.bio||"";toggleMemberProfileEditor(false)}
     modal.dataset.uid=uid;
   }catch(e){$("memberProfileName").textContent="Could not load profile";$("memberProfileBio").textContent=e.message||"Please try again."}
