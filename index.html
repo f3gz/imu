@@ -936,7 +936,8 @@ function renderOnlineMembers(snapshot){
       active.push({uid:d.uid,username:d.username,lastSeen:seen,activity:recentChatActivity[d.uid]||0});
     }
   });
-  active.sort((a,b)=>b.activity-a.activity||b.lastSeen-a.lastSeen);\n  usersPresenceCache=new Map(active.map(u=>[u.uid,u]));if(usersDirectoryLoaded)renderUsersDropdown();
+  active.sort((a,b)=>b.activity-a.activity||b.lastSeen-a.lastSeen);
+  usersPresenceCache=new Map(active.map(u=>[u.uid,u]));if(usersDirectoryLoaded)renderUsersDropdown();
   $("onlineCount").textContent=active.length+" online";
   $("onlineUsers").innerHTML=active.length
     ?active.slice(0,16).map(u=>`<button type="button" class="online-user" onclick="openUserProfile('${u.uid}')" style="text-align:left;width:100%"><span class="online-dot" aria-hidden="true"></span><div style="min-width:0"><div class="online-user-name">${esc(u.username)}${u.uid===auth.currentUser?.uid?" (you)":""}</div><div class="online-user-meta">${u.activity?u.activity+" recent chat message"+(u.activity===1?"":"s"):"Online now"} · View profile</div></div></button>`).join("")
