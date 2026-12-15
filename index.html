@@ -75,7 +75,7 @@ nav svg,.icon-btn svg,.profile-chip svg{width:18px;height:18px;fill:none;stroke:
 .account-card h2{margin:22px 0 8px}.account-card input{margin:7px 0}.wide{width:100%;margin-top:10px}.quiet-link{border:0;background:transparent;color:var(--muted);width:100%;margin-top:14px}.quiet-link:hover{color:var(--text)}
 .admin-nav{border-color:#a93c45!important;color:#ff9ba5!important;width:42px;height:42px;padding:10px;display:inline-grid;place-items:center;flex:0 0 42px}.admin-nav svg{width:20px;height:20px}
 .admin-extra{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
-@media(max-width:800px){.nav-menu-toggle{font-size:13px;padding:10px 12px}.nav-menu{right:0}}
+.users-online-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#1d9b68;color:#fff;font-size:11px;font-weight:800}.users-dropdown-panel{width:100%;padding:10px;border:1px solid var(--line);border-radius:14px;background:#0e141e}.users-dropdown-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.users-dropdown-head button{padding:6px 9px}.users-dropdown-panel input{margin-bottom:9px}.users-group-label{padding:9px 4px 5px;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.users-directory-row{display:flex;align-items:center;gap:9px;width:100%;padding:9px 8px;text-align:left;border:0;border-radius:10px;background:transparent}.users-directory-row:hover{background:#202b3b}.users-directory-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;object-fit:cover;background:#29364a;display:grid;place-items:center;font-weight:800}.users-directory-info{min-width:0;flex:1}.users-directory-name{font-size:13px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.users-directory-rank{display:inline-flex;align-items:center;gap:4px;margin-left:5px;font-size:10px;color:#ffbf76}.users-directory-status{font-size:10px;color:var(--muted);margin-top:2px}.users-directory-dot{width:8px;height:8px;border-radius:50%;background:#39d98a;flex:0 0 8px}.users-directory-dot.offline{background:#697386}.users-dropdown-panel .empty{padding:12px 4px;font-size:12px}@media(max-width:620px){.users-dropdown-panel{max-height:48svh;overflow:auto}.nav-menu.open{max-height:82svh}}\n@media(max-width:800px){.nav-menu-toggle{font-size:13px;padding:10px 12px}.nav-menu{right:0}}
 /* CREATED BY F3GZ  */
 /* CREATED BY F3GZ  */
 /* CREATED BY F3GZ  */
@@ -353,7 +353,7 @@ button,input,textarea,select{font-family:"Plus Jakarta Sans","DM Sans",sans-seri
 <header><div class="logo">F3GZ <span>FINDER</span></div><nav id="topNav">
 <button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><span>☰</span> Menu <span class="menu-chevron">⌄</span></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
-<button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button id="themeToggle" type="button" class="icon-btn theme-btn" aria-label="Change color theme" title="Change color theme">Theme: Blue</button><button id="profileButton" type="button" class="profile-chip hidden"></button><button id="memberSignOut" type="button" class="hidden">Sign out</button>
+<button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button id="themeToggle" type="button" class="icon-btn theme-btn" aria-label="Change color theme" title="Change color theme">Theme: Blue</button><button id="profileButton" type="button" class="profile-chip hidden"></button><button id="usersDropdownToggle" type="button" aria-expanded="false" aria-controls="usersDropdownPanel">♙ Users <span id="usersOnlineBadge" class="users-online-badge">…</span></button><div id="usersDropdownPanel" class="users-dropdown-panel hidden"><div class="users-dropdown-head"><strong>Community members</strong><button id="refreshUsersDropdown" type="button" class="fit">↻</button></div><input id="usersDropdownSearch" type="search" placeholder="Search members..." aria-label="Search members"><div id="usersDropdownList"><div class="empty">Loading members…</div></div></div><button id="memberSignOut" type="button" class="hidden">Sign out</button>
 </div></nav></header>
 <main>
 <section id="home" class="section active">
@@ -900,6 +900,34 @@ function presenceTime(value){
   if(value&&typeof value.seconds==="number")return value.seconds*1000;
   return 0;
 }
+let usersDirectoryCache=[];let usersPresenceCache=new Map();let usersDirectoryLoaded=false;
+function rankMark(rank){
+ const r=String(rank||"").toLowerCase();
+ const path=r.includes("owner")?"M12 2 4 6v5c0 5 3.5 8 8 11 4.5-3 8-6 8-11V6z":r.includes("admin")?"M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6zM9 12l2 2 4-4":r.includes("mod")?"M12 3 5 6v5c0 4 3 7 7 9 4-2 7-5 7-9V6z":"M12 3l2.2 5 5.3.5-4 3.5 1.2 5.2-4.7-2.7-4.7 2.7 1.2-5.2-4-3.5 5.3-.5z";
+ return '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round"><path d="'+path+'"/></svg>';
+}
+function renderUsersDropdown(){
+ const root=$("usersDropdownList");if(!root)return;
+ const q=($("usersDropdownSearch")?.value||"").trim().toLowerCase();
+ const rows=usersDirectoryCache.filter(u=>(u.username+" "+(u.displayName||"")+" "+(u.rank||"")).toLowerCase().includes(q));
+ const online=rows.filter(u=>usersPresenceCache.has(u.uid)),offline=rows.filter(u=>!usersPresenceCache.has(u.uid));
+ $("usersOnlineBadge").textContent=usersPresenceCache.size;
+ const row=u=>'<button type="button" class="users-directory-row" onclick="openUserProfile(\''+u.uid+'\')"><span class="users-directory-avatar">'+(u.avatar?'<img src="'+esc(u.avatar)+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">':esc((u.displayName||u.username||"U").charAt(0).toUpperCase()))+'</span><span class="users-directory-info"><span class="users-directory-name">'+esc(u.displayName||u.username||"Member")+(u.rank?'<span class="users-directory-rank">'+rankMark(u.rank)+esc(u.rank)+'</span>':'')+'</span><span class="users-directory-status">@'+esc(u.username||"member")+'</span></span><span class="users-directory-dot '+(usersPresenceCache.has(u.uid)?"":"offline")+'"></span></button>';
+ root.innerHTML='<div class="users-group-label">Online · '+online.length+'</div>'+(online.map(row).join("")||'<div class="small" style="padding:5px 8px">No members online.</div>')+'<div class="users-group-label">Offline · '+offline.length+'</div>'+(offline.map(row).join("")||'<div class="small" style="padding:5px 8px">No offline members found.</div>');
+}
+async function loadUsersDropdown(force=false){
+ if(!guestProfile)return;
+ if(usersDirectoryLoaded&&!force){renderUsersDropdown();return}
+ $("usersDropdownList").innerHTML='<div class="empty">Loading members…</div>';
+ try{const [profiles,presence]=await Promise.all([db.collection("profiles").get(),db.collection("presence").get()]);
+ usersDirectoryCache=profiles.docs.map(d=>({uid:d.id,...d.data()})).filter(p=>p.username);
+ usersPresenceCache=new Map();const now=Date.now();presence.forEach(d=>{const p=d.data(),seen=presenceTime(p.lastSeen);if(p.online!==false&&seen&&now-seen<90000)usersPresenceCache.set(d.id,p)});
+ usersDirectoryLoaded=true;renderUsersDropdown();
+ }catch(e){$("usersDropdownList").innerHTML='<div class="empty">Could not load users. '+esc(e.message)+'</div>'}
+}
+$("usersDropdownToggle").addEventListener("click",async()=>{const panel=$("usersDropdownPanel"),opening=panel.classList.contains("hidden");panel.classList.toggle("hidden",!opening);$("usersDropdownToggle").setAttribute("aria-expanded",String(opening));if(opening)await loadUsersDropdown(true)});
+$("refreshUsersDropdown").addEventListener("click",()=>loadUsersDropdown(true));
+$("usersDropdownSearch").addEventListener("input",renderUsersDropdown);
 function renderOnlineMembers(snapshot){
   const now=Date.now(),active=[];
   snapshot.forEach(doc=>{
@@ -908,7 +936,7 @@ function renderOnlineMembers(snapshot){
       active.push({uid:d.uid,username:d.username,lastSeen:seen,activity:recentChatActivity[d.uid]||0});
     }
   });
-  active.sort((a,b)=>b.activity-a.activity||b.lastSeen-a.lastSeen);
+  active.sort((a,b)=>b.activity-a.activity||b.lastSeen-a.lastSeen);\n  usersPresenceCache=new Map(active.map(u=>[u.uid,u]));if(usersDirectoryLoaded)renderUsersDropdown();
   $("onlineCount").textContent=active.length+" online";
   $("onlineUsers").innerHTML=active.length
     ?active.slice(0,16).map(u=>`<button type="button" class="online-user" onclick="openUserProfile('${u.uid}')" style="text-align:left;width:100%"><span class="online-dot" aria-hidden="true"></span><div style="min-width:0"><div class="online-user-name">${esc(u.username)}${u.uid===auth.currentUser?.uid?" (you)":""}</div><div class="online-user-meta">${u.activity?u.activity+" recent chat message"+(u.activity===1?"":"s"):"Online now"} · View profile</div></div></button>`).join("")
