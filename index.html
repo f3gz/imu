@@ -1166,5 +1166,22 @@ adminNav.onclick=()=>{if(!isAdmin)return;document.querySelectorAll(".section").f
 </script>
 
 
-\n<script>\n/* Show the console settings shortcut only on recognized game consoles. */\n(()=>{const ua=navigator.userAgent||"";const isConsole=/(PlayStation|PS[345]|Xbox|Nintendo Switch|Nintendo Wii|Nintendo 3DS|PlayStation Vita|PSP)/i.test(ua);const button=document.getElementById("consoleSettingsButton");if(button&&isConsole){button.classList.add("console-access");button.addEventListener("click",()=>{location.href="./fntweaks/"})}})();\n</script>\n</body>
+
+<script>
+/* Show the console Settings shortcut only on recognized game consoles. */
+(()=>{
+  const button=document.getElementById("consoleSettingsButton");
+  if(!button)return;
+  const ua=navigator.userAgent||"";
+  const isConsole=/(PlayStation|PS[345]|Xbox|Nintendo|Wii|3DS|PlayStation Vita|PSP)/i.test(ua);
+  if(!isConsole)return;
+  button.classList.add("console-access");
+  button.addEventListener("click",event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    window.location.href="./fntweaks/";
+  });
+})();
+</script>
+</body>
 </html>
