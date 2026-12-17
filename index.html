@@ -1139,7 +1139,7 @@ adminNav.onclick=()=>{if(!isAdmin)return;document.querySelectorAll(".section").f
  const $r=id=>document.getElementById(id);
  const demoTrack={title:"Chill Gaming Mix",artist:"F3GZ Radio · Demo stream",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"};
  let playing=false,dragged=false,startX=0,startY=0,originX=0,originY=0;
- audio.src=demoTrack.src;audio.volume=.45;
+ audio.src=demoTrack.src;audio.volume=.30;
  try{const v=Number(localStorage.getItem("f3gz_radio_volume"));if(Number.isFinite(v)&&v>=0&&v<=1)audio.volume=v}catch{}
  $r("f3gzRadioVolume").value=Math.round(audio.volume*100);$r("f3gzRadioVolumeValue").textContent=Math.round(audio.volume*100)+"%";
  const setPlaying=state=>{playing=state;dock.classList.toggle("is-playing",state);$r("f3gzRadioPlayIcon").innerHTML=state?'<path d="M8 5h3v14H8zM15 5h3v14h-3z"/>':'<path d="m8 5 12 7-12 7z"/>';$r("f3gzRadioPlay").setAttribute("aria-label",state?"Pause music":"Play music")};
