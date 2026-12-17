@@ -393,6 +393,11 @@ button,input,textarea,select{font-family:"Plus Jakarta Sans","DM Sans",sans-seri
 @media(max-width:620px){#f3gzRadioDock{right:13px;bottom:14px}#f3gzRadioFab{width:54px;height:54px}#f3gzRadioPanel{width:min(300px,calc(100vw - 26px))}}
 @media(prefers-reduced-motion:reduce){#f3gzRadioDock *{animation:none!important;transition:none!important}}
 
+
+/* F3GZ — compact detected-device label beside the menu */
+.device-indicator{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;margin-right:9px;padding:8px 10px;border:1px solid #ffffff18;border-radius:12px;background:linear-gradient(135deg,#1b2534,#121923);color:#dce5f3;font-size:12px;font-weight:800;white-space:nowrap;line-height:1}
+.device-indicator svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:390px){.device-indicator{gap:4px;margin-right:5px;padding:7px 7px;font-size:11px}.device-indicator svg{width:15px;height:15px;flex-basis:15px}}
 </style>
 </head>
 <body class="auth-locked">
@@ -418,6 +423,7 @@ button,input,textarea,select{font-family:"Plus Jakarta Sans","DM Sans",sans-seri
   <audio id="f3gzRadioAudio" preload="none" loop></audio>
 </div>
 <header><div class="logo">F3GZ <span>FINDER</span></div><nav id="topNav">
+<span id="deviceIndicator" class="device-indicator" aria-label="Detected device"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span id="deviceName">Device</span></span>
 <button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><span>☰</span> Menu <span class="menu-chevron">⌄</span></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
 <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button id="themeToggle" type="button" class="icon-btn theme-btn" aria-label="Change color theme" title="Change color theme">Theme: Blue</button><button id="profileButton" type="button" class="profile-chip hidden"></button><button id="memberSignOut" type="button" class="hidden">Sign out</button>
@@ -1159,6 +1165,33 @@ adminNav.onclick=()=>{if(!isAdmin)return;document.querySelectorAll(".section").f
  setTimeout(()=>{if(hint&&!panel.classList.contains("hidden"))return;hint?.classList.add("hidden")},9000);
  // Attempt autoplay once; browsers/PS4 may require the visitor to interact first.
  play();
+})();
+</script>
+
+<script>
+/* F3GZ — detect device family and show only its name */
+(()=>{const box=document.getElementById("deviceIndicator"),name=document.getElementById("deviceName"),icon=box?.querySelector("svg");if(!box||!name||!icon)return;
+ const ua=navigator.userAgent||"",platform=navigator.platform||"";
+ let label="Device",paths="";
+ if(/PlayStation 4|PlayStation 5|PlayStation Vita/i.test(ua+" "+platform)){
+   label=/PlayStation 5/i.test(ua+" "+platform)?"PS5":/PlayStation Vita/i.test(ua+" "+platform)?"PS Vita":"PS4";
+   paths='<path d="M7 10h10a4 4 0 0 1 3.8 2.8l1 3.2a2 2 0 0 1-3.1 2.2l-3.1-2.2H8.4l-3.1 2.2a2 2 0 0 1-3.1-2.2l1-3.2A4 4 0 0 1 7 10Z"/><path d="M7 12v4m-2-2h4m7-1h.01M18 15h.01"/>';
+ }else if(/iPad/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)){
+   label="iPad";paths='<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18h4"/>';
+ }else if(/iPhone|iPod/i.test(ua)){
+   label="iPhone";paths='<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M10 18h4"/>';
+ }else if(/Android/i.test(ua)){
+   label="Android";paths='<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>';
+ }else if(/Windows/i.test(ua)||/Win/i.test(platform)){
+   label="Windows";paths='<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4"/>';
+ }else if(/Mac OS|Macintosh/i.test(ua)||/Mac/i.test(platform)){
+   label="Mac";paths='<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4"/>';
+ }else if(/Linux/i.test(ua)||/Linux/i.test(platform)){
+   label="Linux";paths='<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4"/>';
+ }else{
+   paths='<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 20v2m8-2v2"/>';
+ }
+ name.textContent=label;icon.innerHTML=paths;box.setAttribute("aria-label",label);
 })();
 </script>
 </body>
