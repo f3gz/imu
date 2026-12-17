@@ -369,8 +369,35 @@
         border-color: rgba(34, 197, 94, 0.4);
       }
 
-    </style>
-  </head>
+    
+      html.console-denied body { background:#080b12; }
+      html.console-denied body .container { display:none !important; }
+      .console-access-denied { min-height:100vh; display:grid; place-items:center; padding:24px; color:#f4f7fc; font-family:Arial,sans-serif; text-align:center; background:radial-gradient(circle at top,#202c40,#080b12 65%); }
+      .console-access-denied-card { width:min(440px,100%); padding:30px 24px; border:1px solid #39475c; border-radius:22px; background:#141b27; box-shadow:0 24px 70px #0009; }
+      .console-access-denied-card svg { width:52px;height:52px;fill:none;stroke:#e34b55;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
+      .console-access-denied-card h1 { margin:16px 0 8px;font-size:25px; }
+      .console-access-denied-card p { color:#aeb9ca;line-height:1.6;margin:0 0 20px; }
+      .console-access-denied-card a { display:inline-block;padding:12px 17px;border-radius:12px;background:#e34b55;color:#fff;text-decoration:none;font-weight:700; }
+</style>
+  
+    <script>
+      (() => {
+        const ua = navigator.userAgent || "";
+        const consoleDevice = /(PlayStation|PS[345]|Xbox|Nintendo Switch|Nintendo Wii|Nintendo 3DS|PlayStation Vita|PSP)/i.test(ua);
+        if (consoleDevice) {
+          document.documentElement.classList.add("console-allowed");
+          return;
+        }
+        document.documentElement.classList.add("console-denied");
+        document.addEventListener("DOMContentLoaded", () => {
+          const gate = document.createElement("main");
+          gate.className = "console-access-denied";
+          gate.innerHTML = '<div class="console-access-denied-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10a4 4 0 0 1 3.8 2.8l1 3.2a2 2 0 0 1-3.1 2.2l-3.1-2.2H8.4l-3.1 2.2a2 2 0 0 1-3.1-2.2l1-3.2A4 4 0 0 1 7 9Z"/><path d="M7 11v4m-2-2h4m7-1h.01M18 14h.01"/></svg><h1>Console Only</h1><p>These settings are made for console users. Open F3GZ Finder on a supported game console to access this page.</p><a href="../">Back to F3GZ Finder</a></div>';
+          document.body.appendChild(gate);
+        });
+      })();
+    </script>
+</head>
   <body>
     <div class="container">
       <!-- Top Header -->
