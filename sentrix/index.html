@@ -5,21 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ps4 jailbreak</title>
 <style>
-  html, body { margin:0; padding:0; background:#0b0d10; color:#c8ced8;
-               font:15px/1.45 "Segoe UI", system-ui, sans-serif; }
-  #wrap { padding:16px 18px; }
-  #state { font-size:22px; font-weight:700; margin:0 0 6px; }
-  #det { font-size:13px; color:#8b95a3; margin:0 0 4px; }
-  #det b { color:#c8ced8; font-weight:600; }
-  #cache { font-size:12px; color:#5c6672; margin:0 0 10px; min-height:14px; }
-  #cache.cacheok { color:#7fd0a0; }
-  .ok { color:#7fd0a0; } .bad { color:#d08a7f; } .warn { color:#d8c07f; }
-  #brand { text-align:center; padding:8px 10px; background:#0e1116;
-           border-bottom:1px solid #1e2732; }
-  #brand img { width:28px; height:28px; margin-right:8px; border-radius:50%;
-               vertical-align:middle; }
-  #brand b { font-size:15px; font-weight:700; letter-spacing:.14em;
-             color:#e6ebf2; vertical-align:middle; }
+  * { box-sizing:border-box; }
+  html, body {
+    margin:0; min-height:100%; padding:0;
+    background:#080b12; color:#edf2fa;
+    font:16px/1.55 "Segoe UI",Arial,Helvetica,sans-serif;
+  }
+  body {
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 50% -10%,rgba(25,105,181,.28),transparent 52%),
+      radial-gradient(ellipse at 90% 0%,rgba(177,42,67,.18),transparent 40%),
+      linear-gradient(180deg,#0d1420,#080b12 70%);
+  }
+  #brand {
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    min-height:76px; padding:14px 18px;
+    background:rgba(15,23,35,.96);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    box-shadow:0 8px 26px rgba(0,0,0,.25);
+  }
+  #brand img { width:38px; height:38px; margin:0; border-radius:11px; object-fit:cover; }
+  #brand b { color:#f3f7ff; font-size:18px; font-weight:800; letter-spacing:.16em; }
+  #wrap {
+    width:min(900px,calc(100% - 36px));
+    margin:clamp(28px,8vh,76px) auto 32px;
+    padding:clamp(22px,5vw,42px);
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:20px;
+    background:linear-gradient(145deg,rgba(22,32,48,.96),rgba(12,18,28,.97));
+    box-shadow:0 22px 58px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.05);
+  }
+  #state {
+    margin:0 0 12px; color:#f6f8fc;
+    font-size:clamp(23px,4vw,36px); font-weight:800;
+    line-height:1.2; letter-spacing:.015em;
+    overflow-wrap:anywhere;
+  }
+  #det { margin:0 0 8px; color:#aebbd0; font-size:clamp(14px,2vw,17px); overflow-wrap:anywhere; }
+  #det b { color:#eaf2ff; font-weight:700; }
+  #cache { min-height:24px; margin:14px 0 0; color:#a1aec1; font-size:14px; overflow-wrap:anywhere; }
+  #cache.cacheok, .ok { color:#70e0a4; }
+  .bad { color:#ff8997; }
+  .warn { color:#ffd078; }
+  a:focus, button:focus, [tabindex]:focus { outline:3px solid #fff; outline-offset:4px; }
+  @media (max-width:600px), (orientation:portrait) {
+    #brand { min-height:68px; }
+    #wrap { width:calc(100% - 24px); margin:24px auto; padding:24px 18px; border-radius:16px; }
+  }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; animation:none !important; } }
 </style>
 </head>
 <body>
