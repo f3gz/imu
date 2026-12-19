@@ -581,7 +581,7 @@ body>header #f3gzSettingsButton{height:42px!important;min-height:42px!important;
 @media(max-height:650px){.f3gz-settings-panel{height:92svh!important;min-height:92svh!important;max-height:92svh!important}}
 
 .f3gz-youtube-player{width:100%;aspect-ratio:16/9;max-height:170px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{width:100%;height:100%;border:0}.f3gz-track-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
-</style>
+.f3gz-music-card{display:flex;flex-direction:column;gap:12px}.f3gz-youtube-player{display:block;position:relative;width:100%;height:auto;min-height:150px;aspect-ratio:16/9;max-height:220px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{display:block;width:100%!important;height:100%!important;min-height:150px;border:0}.f3gz-track-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent)}</style>
 <style>
 /* -- f3gz project -- natural-scroll theme glass header */
 html{scroll-padding-top:0!important}
@@ -1443,71 +1443,24 @@ adminNav.onclick=()=>{if(!isAdmin)return;document.querySelectorAll(".section").f
 
 </script>
 <script>
-/* F3GZ embedded playlist */
+/* F3GZ embedded playlist — initialize after Music tab is visible */
 (()=>{
-const ids=["VptzFcVBcyE","3gcxJ6onNQQ","SjAw01W9KoU","5OUvWRoFBKo"];
-const names=["Song 1","Song 2","Song 3","Song 4"];
-const $=x=>document.getElementById(x),list=$("f3gzTrackList"),toggle=$("f3gzMusicToggleSetting"),play=$("f3gzMusicPlayPause"),prev=$("f3gzMusicPrevious"),next=$("f3gzMusicNext"),vol=$("f3gzMusicVolume"),out=$("f3gzMusicVolumeValue"),status=$("f3gzMusicStatus");
-if(!list||!toggle||!play||!prev||!next||!vol||!out||!status)return;
-let i=0,p=null,ready=false;
-ids.forEach((id,n)=>{let b=document.createElement("button");b.className="f3gz-track-choice";b.type="button";let im=document.createElement("img");im.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";let t=document.createElement("span");t.textContent=names[n];b.append(im,t);b.onclick=()=>choose(n,true);list.append(b)});
-function paint(){[...list.children].forEach((b,n)=>b.classList.toggle("active",n===i));if(ready){let on=p.getPlayerState()===1;play.textContent=on?"Ⅱ":"▶";toggle.checked=on}}
-function choose(n,go){i=(n+4)%4;paint();if(!ready)return;p.loadVideoById(ids[i]);p.setVolume(+vol.value);if(go)p.playVideo();else p.pauseVideo();status.textContent=(go?"Playing · ":"Selected · ")+names[i]}
-prev.onclick=()=>choose(i-1,true);next.onclick=()=>choose(i+1,true);play.onclick=()=>{if(ready){if(p.getPlayerState()===1)p.pauseVideo();else p.playVideo()}};toggle.onchange=()=>{if(ready){if(toggle.checked)p.playVideo();else p.pauseVideo()}};
-vol.oninput=()=>{out.textContent=vol.value+"%";if(ready)p.setVolume(+vol.value)};
-function init(){if(p||!window.YT)return;p=new YT.Player("f3gzYouTubePlayer",{videoId:ids[i],playerVars:{playsinline:1,rel:0},events:{onReady:()=>{ready=true;p.setVolume(30);status.textContent="Ready · "+names[i];paint()},onStateChange:e=>{if(e.data===1)status.textContent="Playing · "+names[i];if(e.data===2)status.textContent="Paused · "+names[i];if(e.data===0)choose(i+1,true);paint()},onError:()=>status.textContent="Video unavailable in embedded playback"}})}
-window.onYouTubeIframeAPIReady=init;let api=document.createElement("script");api.src="https://www.youtube.com/iframe_api";document.head.append(api);paint();
-})();
-
-
-
-
-
-<script>
-/* F3GZ NEW YEAR FIREWORKS — lightweight, capped canvas animation */
-(()=>{
- const canvas=document.getElementById("f3gzNewYearFireworks");
- if(!canvas||localStorage.getItem("f3gz_fireworks")!=="on"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
- let w=0,h=0,raf=0,last=0,lastRender=0,rockets=[],particles=[],nextLaunch=0;
- const colours=["#ff4d6d","#ffd166","#4cc9f0","#a78bfa","#80ed99","#ff8fab","#ffffff","#ff9f1c"];
- const MAX_PARTICLES=180,FRAME_MS=1000/30;
- const resize=()=>{const d=Math.min(devicePixelRatio||1,1);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)};
- const burst=(x,y,color)=>{
-   const count=26+Math.floor(Math.random()*13),power=1.4+Math.random()*2.2;
-   for(let i=0;i<count&&particles.length<MAX_PARTICLES;i++){
-     const a=Math.random()*Math.PI*2,v=(.45+Math.random()*.9)*power;
-     particles.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:38+Math.random()*22,size:1+Math.random()*1.1,color});
-   }
- };
- const launch=()=>{
-   const x=w*(.12+Math.random()*.76),targetY=h*(.16+Math.random()*.48),color=colours[Math.floor(Math.random()*colours.length)];
-   rockets.push({x,y:h+8,tx:x+(Math.random()-.5)*70,ty:targetY,speed:5+Math.random()*2,color});
- };
- const draw=t=>{
-   raf=0;if(document.hidden)return;
-   if(t-lastRender<FRAME_MS){raf=requestAnimationFrame(draw);return}
-   const dt=Math.min(2,(t-lastRender)/(1000/60)||1);lastRender=t;
-   ctx.clearRect(0,0,w,h);
-   if(t>nextLaunch&&rockets.length<2){launch();nextLaunch=t+1100+Math.random()*700}
-   for(let i=rockets.length-1;i>=0;i--){
-     const r=rockets[i],dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy),step=r.speed*dt;
-     if(dist<=step){burst(r.x,r.y,r.color);rockets.splice(i,1);continue}
-     r.x+=dx/dist*step;r.y+=dy/dist*step;
-     ctx.globalAlpha=.8;ctx.strokeStyle=r.color;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-dx/dist*7,r.y-dy/dist*7);ctx.stroke();
-   }
-   for(let i=particles.length-1;i>=0;i--){
-     const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.035*dt;p.vx*=Math.pow(.985,dt);p.vy*=Math.pow(.985,dt);p.life-=dt;
-     if(p.life<=0){particles.splice(i,1);continue}
-     ctx.globalAlpha=Math.min(1,p.life/16);ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
-   }
-   ctx.globalAlpha=1;raf=requestAnimationFrame(draw);
- };
- const start=()=>{if(!raf&&!document.hidden){lastRender=performance.now()-FRAME_MS;raf=requestAnimationFrame(draw)}};
- const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0};
- resize();start();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
-})();
-</script>
+const ids=["VptzFcVBcyE","3gcxJ6onNQQ","SjAw01W9KoU","5OUvWRoFBKo"],names=["Song 1","Song 2","Song 3","Song 4"];
+const $=id=>document.getElementById(id),list=$("f3gzTrackList"),toggle=$("f3gzMusicToggleSetting"),play=$("f3gzMusicPlayPause"),prev=$("f3gzMusicPrevious"),next=$("f3gzMusicNext"),vol=$("f3gzMusicVolume"),out=$("f3gzMusicVolumeValue"),status=$("f3gzMusicStatus"),frame=$("f3gzYouTubePlayer");
+if(!list||!toggle||!play||!prev||!next||!vol||!out||!status||!frame)return;
+let index=0,player=null,apiReady=false,loading=false;
+ids.forEach((id,n)=>{const button=document.createElement("button");button.className="f3gz-track-choice";button.type="button";const img=document.createElement("img");img.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";img.alt="";img.onerror=()=>{img.style.display="none"};const label=document.createElement("span");label.textContent=names[n];button.appendChild(img);button.appendChild(label);button.addEventListener("click",()=>select(n,true));list.appendChild(button)});
+function paint(){Array.from(list.children).forEach((button,n)=>button.classList.toggle("active",n===index));if(player&&apiReady){const playing=player.getPlayerState()===1;play.textContent=playing?"Ⅱ":"▶";toggle.checked=playing}}
+function select(n,start){index=(n+ids.length)%ids.length;paint();status.textContent="Selected · "+names[index];ensurePlayer(()=>{player.loadVideoById(ids[index]);player.setVolume(Number(vol.value));if(start)player.playVideo();else player.pauseVideo()})}
+function ensurePlayer(after){if(player&&apiReady){if(after)after();return}if(after)pending=after;if(loading)return;loading=true;if(window.YT&&window.YT.Player){apiReady=true;createPlayer();return}const previous=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(typeof previous==="function")previous();apiReady=true;createPlayer()};if(!document.querySelector("script[src*=youtube.com/iframe_api]")){const script=document.createElement("script");script.src="https://www.youtube.com/iframe_api";script.async=true;document.head.appendChild(script)}}
+let pending=null;
+function createPlayer(){if(player||!window.YT||!window.YT.Player)return;loading=false;player=new YT.Player(frame,{width:"100%",height:"100%",videoId:ids[index],playerVars:{playsinline:1,rel:0},events:{onReady:()=>{apiReady=true;player.setVolume(Number(vol.value));status.textContent="Ready · "+names[index];if(pending){const fn=pending;pending=null;fn()}paint()},onStateChange:e=>{if(e.data===1)status.textContent="Playing · "+names[index];else if(e.data===2)status.textContent="Paused · "+names[index];else if(e.data===0)select(index+1,true);paint()},onError:()=>{status.textContent="This video cannot play in the embedded player"}}})}
+prev.addEventListener("click",()=>select(index-1,true));next.addEventListener("click",()=>select(index+1,true));play.addEventListener("click",()=>{if(player&&apiReady){if(player.getPlayerState()===1)player.pauseVideo();else player.playVideo()}else select(index,true)});toggle.addEventListener("change",()=>{if(toggle.checked)select(index,true);else if(player&&apiReady)player.pauseVideo()});
+vol.addEventListener("input",()=>{out.textContent=vol.value+"%";if(player&&apiReady)player.setVolume(Number(vol.value))});out.textContent=vol.value+"%";
+const tab=document.querySelector("[data-tab=music],#f3gzMusicTabButton,#f3gzTabMusicButton");if(tab)tab.addEventListener("click",()=>setTimeout(()=>{if(!player)ensurePlayer()},100));
+const observer=new MutationObserver(()=>{if(!document.getElementById("f3gzTabMusic").hidden&&!player)ensurePlayer()});observer.observe(document.getElementById("f3gzTabMusic"),{attributes:true,attributeFilter:["hidden"]});
+paint();
+})();</script>
 
 <script>
 /* F3GZ CHRISTMAS SNOW — small canvas, no images or dependencies */
