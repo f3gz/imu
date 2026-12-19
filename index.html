@@ -707,7 +707,7 @@ const f3gzAllowedPath = "/imu";
 const f3gzHost = window.location.hostname.toLowerCase();
 const f3gzPath = window.location.pathname.replace(/\/+$/, "") || "/";
 const f3gzAuthorized = f3gzHost === f3gzAllowedHost &&
-  (f3gzPath === f3gzAllowedPath || f3gzPath === f3gzAllowedPath + "/index.html");
+  (f3gzPath === f3gzAllowedPath || f3gzPath.startsWith(f3gzAllowedPath + "/"));
 
 if (!f3gzAuthorized) {
   document.body.className = "f3gz-locked";
