@@ -445,9 +445,25 @@ header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:30;overf
 header .logo,header nav{position:relative;z-index:2}
 .card:after{content:none!important;display:none!important}
 
+
+/* F3GZ FIXED HEADER + CHRISTMAS LOADING SCREEN */
+header{position:fixed!important;inset:0 0 auto 0!important;width:100%!important;z-index:1000!important;transform:none!important}
+body{padding-top:var(--f3gz-header-height,96px)!important}
+#f3gzChristmasLoading{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#123d72 0%,#08234a 48%,#06152d 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease;font-family:system-ui,sans-serif}
+#f3gzChristmasLoading.is-done{opacity:0;visibility:hidden;pointer-events:none}
+#f3gzChristmasLoading .load-box{width:min(86vw,390px);text-align:center;padding:24px}
+#f3gzChristmasLoading .load-brand{font-size:clamp(32px,8vw,48px);font-weight:900;letter-spacing:-2px;text-shadow:3px 0 #ff345b,-3px 0 #35d8ff}
+#f3gzChristmasLoading .load-caption{margin:10px 0 24px;color:#d8eaff;font-size:14px;letter-spacing:.08em}
+#f3gzChristmasLoading .load-track{height:20px;padding:4px;border-radius:20px;background:#00132d;box-shadow:inset 0 3px 7px #0009,0 1px 0 #ffffff30}
+#f3gzChristmasLoading .load-fill{height:100%;width:0;border-radius:15px;background:repeating-linear-gradient(135deg,#c30031 0 12px,#fff 12px 23px,#c30031 23px 25px,#fff 25px 27px);background-size:52px 100%;animation:f3gzCandyStripe 1.3s linear infinite;transition:width .22s ease}
+#f3gzChristmasLoading .load-percent{margin-top:12px;font-size:13px;color:#e7f2ff;font-variant-numeric:tabular-nums}
+@keyframes f3gzCandyStripe{to{background-position:52px 0}}
+@media(prefers-reduced-motion:reduce){#f3gzChristmasLoading,#f3gzChristmasLoading .load-fill{transition:none;animation:none}}
+
 </style>
 </head>
 <body class="auth-locked">
+<div id="f3gzChristmasLoading" role="status" aria-live="polite"><div class="load-box"><div class="load-brand">F3GZ</div><div class="load-caption">LOADING CHRISTMAS MAGIC...</div><div class="load-track"><div class="load-fill" id="f3gzLoadFill"></div></div><div class="load-percent" id="f3gzLoadPercent">0%</div></div></div>
 <div id="f3gzToastHost" aria-live="polite" aria-atomic="false"></div>
 <div id="f3gzDialogHost"></div>
 <audio id="f3gzRadioAudio" preload="none" loop></audio>
@@ -1238,6 +1254,11 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 <script>
 /* Keep fixed F3GZ header clear of page content on all screen sizes. */
 (()=>{const h=document.querySelector("header");if(!h)return;const set=()=>document.documentElement.style.setProperty("--f3gz-header-height",Math.ceil(h.getBoundingClientRect().height)+"px");set();if("ResizeObserver"in window){const ro=new ResizeObserver(set);ro.observe(h)}else addEventListener("resize",set,{passive:true});})();
+</script>
+
+<script>
+/* Stable fixed header sizing + festive startup loader. */
+(()=>{const h=document.querySelector("header");const set=()=>{if(!h)return;h.style.setProperty("position","fixed","important");h.style.setProperty("top","0","important");h.style.setProperty("left","0","important");h.style.setProperty("right","0","important");document.documentElement.style.setProperty("--f3gz-header-height",Math.ceil(h.getBoundingClientRect().height)+"px")};set();if(h&&"ResizeObserver"in window)new ResizeObserver(set).observe(h);addEventListener("resize",set,{passive:true});addEventListener("scroll",()=>{if(h&&h.getBoundingClientRect().top!==0)h.style.setProperty("top","0","important")},{passive:true});const box=document.getElementById("f3gzChristmasLoading"),fill=document.getElementById("f3gzLoadFill"),label=document.getElementById("f3gzLoadPercent");if(!box||!fill||!label)return;let p=0,done=false;const tick=setInterval(()=>{p=Math.min(92,p+(p<60?5:p<82?2:1));fill.style.width=p+"%";label.textContent=p+"%"},180);const finish=()=>{if(done)return;done=true;clearInterval(tick);fill.style.width="100%";label.textContent="100%";setTimeout(()=>box.classList.add("is-done"),260);setTimeout(()=>box.remove(),750)};if(document.readyState==="complete")setTimeout(finish,450);else addEventListener("load",()=>setTimeout(finish,350),{once:true});setTimeout(finish,5000)})();
 </script>
 </body>
 </html>
