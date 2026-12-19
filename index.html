@@ -554,6 +554,11 @@ header{
 #adminArea input,#adminArea textarea,#adminArea select{background:var(--panel2);color:var(--text);border-color:var(--line)}
 .nav-menu-toggle,.nav-menu-toggle:hover,.nav-menu-toggle:focus,.nav-menu-toggle[aria-expanded="true"]{border:1px solid var(--line)!important;outline:0!important;box-shadow:0 8px 24px #0003!important;text-shadow:none!important;filter:none!important}
 .nav-menu-toggle:before,.nav-menu-toggle:after{content:none!important;display:none!important;box-shadow:none!important;filter:none!important}
+
+/* Ensure inactive settings tabs are fully removed from layout. */
+#f3gzTabThemes[hidden],#f3gzTabEffects[hidden],#f3gzTabMusic[hidden]{display:none!important}
+#f3gzTabThemes:not([hidden]){display:flex!important;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden}
+#f3gzTabEffects:not([hidden]),#f3gzTabMusic:not([hidden]){display:block!important;flex:1 1 auto;min-height:0;overflow:auto}
 </style>
 <style>
 /* -- f3gz project -- natural-scroll theme glass header */
