@@ -367,7 +367,19 @@ button,input,textarea,select{font-family:"Plus Jakarta Sans","DM Sans",sans-seri
 
 /* F3GZ CHRISTMAS MODE — lightweight seasonal layer */
 header{position:sticky}
-header:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#d93645 0 25%,#f4d36d 25% 50%,#2b9a68 50% 75%,#d93645 75%);opacity:.9;pointer-events:none}
+header:before{content:none}
+#f3gzChristmasLights{position:fixed;left:0;right:0;top:0;height:28px;z-index:26;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;padding:0 10px;overflow:hidden}
+#f3gzChristmasLights:before{content:"";position:absolute;left:-2%;right:-2%;top:-17px;height:32px;border:2px solid #18251d;border-color:#26352b transparent transparent;border-radius:50%;filter:drop-shadow(0 1px 1px #0008)}
+#f3gzChristmasLights i{position:relative;display:block;flex:0 0 9px;width:9px;height:13px;margin-top:7px;border-radius:45% 45% 50% 50%;background:#e33b45;box-shadow:0 0 8px currentColor,0 0 15px currentColor;animation:f3gzBulbGlow 1.8s ease-in-out infinite alternate}
+#f3gzChristmasLights i:before{content:"";position:absolute;width:5px;height:4px;left:2px;top:-3px;border-radius:2px 2px 0 0;background:#26352b}
+#f3gzChristmasLights i:nth-child(4n+1){background:#f3d46a;color:#f3d46a;animation-delay:-.4s}
+#f3gzChristmasLights i:nth-child(4n+2){background:#e8414e;color:#e8414e;animation-delay:-1s}
+#f3gzChristmasLights i:nth-child(4n+3){background:#50d58a;color:#50d58a;animation-delay:-.7s}
+#f3gzChristmasLights i:nth-child(4n){background:#6bbcff;color:#6bbcff;animation-delay:-1.4s}
+@keyframes f3gzBulbGlow{from{opacity:.58;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
+.card:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:.52;background-image:radial-gradient(circle,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle,#dff4ff 0 1px,transparent 1.7px);background-size:53px 67px,89px 103px;background-position:0 0,31px 22px;animation:f3gzCardSnow 9s linear infinite}
+@keyframes f3gzCardSnow{to{background-position:22px 120px,-24px 150px}}
+@media(prefers-reduced-motion:reduce){#f3gzChristmasLights i,.card:after{animation:none}}
 .logo{position:relative}
 .logo:after{content:"🎅";position:absolute;right:-9px;top:-13px;font-size:22px;line-height:1;filter:drop-shadow(0 2px 5px #0008);transform:rotate(12deg);pointer-events:none}
 .nav-menu-toggle:after{content:"🎄";font-size:15px;margin-left:1px}
@@ -418,6 +430,7 @@ header:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;backg
 <div id="f3gzDialogHost"></div>
 <audio id="f3gzRadioAudio" preload="none" loop></audio>
 <canvas id="f3gzChristmasSnow" aria-hidden="true"></canvas>
+<div id="f3gzChristmasLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <header><div class="logo" role="img" aria-label="f3gz.github.io/imu"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io/imu</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io/imu</text></svg></div><nav id="topNav">
 
