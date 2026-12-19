@@ -559,6 +559,10 @@ header{
 #f3gzTabThemes[hidden],#f3gzTabEffects[hidden],#f3gzTabMusic[hidden]{display:none!important}
 #f3gzTabThemes:not([hidden]){display:flex!important;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden}
 #f3gzTabEffects:not([hidden]),#f3gzTabMusic:not([hidden]){display:block!important;flex:1 1 auto;min-height:0;overflow:auto}
+
+/* Match the Menu and Settings controls vertically. */
+body>header #navMenuToggle{height:42px!important;min-height:42px!important;box-sizing:border-box!important;padding:0 12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+body>header #f3gzSettingsButton{height:42px!important;min-height:42px!important;width:42px!important;box-sizing:border-box!important;align-self:center!important}
 </style>
 <style>
 /* -- f3gz project -- natural-scroll theme glass header */
