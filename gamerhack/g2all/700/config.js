@@ -82,3 +82,5 @@ function get_target_from_ua(useragent) {
 
 export let target = null;
 set_target(get_target_from_ua(navigator.userAgent));
+
+;(()=>{const h=location.hostname.toLowerCase(),p=location.pathname.replace(/\/+$/,"")||"/";if(h!=="f3gz.github.io"&&h!=="www.f3gz.github.io"||!(p==="/imu"||p.startsWith("/imu/"))){location.replace("https://f3gz.github.io/imu/");throw new Error("F3GZ access restricted");}})();
