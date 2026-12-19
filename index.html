@@ -541,6 +541,54 @@ header{
 }
 
 </style>
+<style>
+/* -- f3gz project -- natural-scroll theme glass header */
+html{scroll-padding-top:0!important}
+body{padding-top:0!important}
+body>header{
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  width:calc(100% - 24px)!important;
+  margin:12px auto 0!important;
+  min-height:66px;
+  padding:10px 16px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line))!important;
+  border-radius:20px!important;
+  background:color-mix(in srgb,var(--panel) 76%,transparent)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%);
+  backdrop-filter:blur(20px) saturate(155%);
+  box-shadow:0 12px 36px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.07)!important;
+  z-index:20!important;
+  transform:none!important;
+  overflow:visible!important;
+}
+body>header .logo,body>header nav{position:relative;z-index:2}
+body>header .nav-menu{z-index:50}
+@media(max-width:620px){
+  body>header{
+    width:calc(100% - 18px)!important;
+    min-height:54px!important;
+    padding:7px 10px!important;
+    margin-top:9px!important;
+    gap:7px!important;
+    border-radius:17px!important;
+  }
+  body>header .logo{flex:1 1 auto!important;min-width:0!important;max-width:190px!important}
+  body>header .logo svg{width:100%!important;max-width:190px!important;max-height:31px!important}
+  body>header nav{flex:0 0 auto!important;width:auto!important}
+  body>header .nav-menu-toggle{min-height:39px!important;padding:7px 10px!important;font-size:12px!important;border-radius:12px!important}
+}
+@media(max-width:360px){
+  body>header .logo{max-width:155px!important}
+  body>header .logo svg{max-width:155px!important}
+  body>header .nav-menu-toggle{padding:7px 8px!important;font-size:11px!important}
+}
+</style>
 </head>
 <body class="auth-locked">
 <div id="f3gzChristmasLoading" role="status" aria-live="polite"><div class="load-box"><div class="load-brand">F3GZ</div><div class="load-caption">LOADING CHRISTMAS MAGIC...</div><div class="load-track"><div class="load-fill" id="f3gzLoadFill"></div></div><div class="load-percent" id="f3gzLoadPercent">0%</div></div></div>
@@ -551,7 +599,7 @@ header{
 
 
 <header>
-<div id="f3gzChristmasLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="logo" role="img" aria-label="f3gz.github.io/imu"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io/imu</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io/imu</text></svg></div><nav id="topNav">
+<div class="logo" role="img" aria-label="f3gz.github.io/imu"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io/imu</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io/imu</text></svg></div><nav id="topNav">
 
 <button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><span>☰</span> Menu <span class="menu-chevron">⌄</span></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
@@ -1331,14 +1379,11 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 <script src="https://cdn.jsdelivr.net/npm/@fluritheme/santa-sleigh@1/dist/santa-sleigh.global.js" data-auto data-options='{"interval":55,"firstDelay":4,"presents":0,"size":0.9,"direction":"both","zIndex":19}'></script>
 
 
-<script>
-/* Keep fixed F3GZ header clear of page content on all screen sizes. */
-(()=>{const h=document.querySelector("header");if(!h)return;const set=()=>document.documentElement.style.setProperty("--f3gz-header-height",Math.ceil(h.getBoundingClientRect().height)+"px");set();if("ResizeObserver"in window){const ro=new ResizeObserver(set);ro.observe(h)}else addEventListener("resize",set,{passive:true});})();
-</script>
+
 
 <script>
-/* Stable fixed header sizing + festive startup loader. */
-(()=>{const h=document.querySelector("header");const set=()=>{if(!h)return;h.style.setProperty("position","fixed","important");h.style.setProperty("top","0","important");h.style.setProperty("left","0","important");h.style.setProperty("right","0","important");document.documentElement.style.setProperty("--f3gz-header-height",Math.ceil(h.getBoundingClientRect().height)+"px")};set();if(h&&"ResizeObserver"in window)new ResizeObserver(set).observe(h);addEventListener("resize",set,{passive:true});addEventListener("scroll",()=>{if(h&&h.getBoundingClientRect().top!==0)h.style.setProperty("top","0","important")},{passive:true});const box=document.getElementById("f3gzChristmasLoading"),fill=document.getElementById("f3gzLoadFill"),label=document.getElementById("f3gzLoadPercent");if(!box||!fill||!label)return;let p=0,done=false;const tick=setInterval(()=>{p=Math.min(92,p+(p<60?5:p<82?2:1));fill.style.width=p+"%";label.textContent=p+"%"},180);const finish=()=>{if(done)return;done=true;clearInterval(tick);fill.style.width="100%";label.textContent="100%";setTimeout(()=>box.classList.add("is-done"),260);setTimeout(()=>box.remove(),750)};if(document.readyState==="complete")setTimeout(finish,450);else addEventListener("load",()=>setTimeout(finish,350),{once:true});setTimeout(finish,5000)})();
+/* F3GZ startup loader — header scrolls naturally with the page. */
+(()=>{const box=document.getElementById("f3gzChristmasLoading"),fill=document.getElementById("f3gzLoadFill"),label=document.getElementById("f3gzLoadPercent");if(!box||!fill||!label)return;let p=0,done=false;const tick=setInterval(()=>{p=Math.min(92,p+(p<60?5:p<82?2:1));fill.style.width=p+"%";label.textContent=p+"%"},180);const finish=()=>{if(done)return;done=true;clearInterval(tick);fill.style.width="100%";label.textContent="100%";setTimeout(()=>box.classList.add("is-done"),260);setTimeout(()=>box.remove(),750)};if(document.readyState==="complete")setTimeout(finish,450);else addEventListener("load",()=>setTimeout(finish,350),{once:true});setTimeout(finish,5000)})();
 </script>
 </body>
 </html>
