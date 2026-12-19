@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101318"><title>F3GZ · GTA Maps</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:dark;--bg:#0c0f13;--panel:#14191f;--panel2:#1b222b;--line:#29323d;--text:#f4f6f8;--muted:#929eaa;--accent:#ff4545;--accent2:#ff7770}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}body{overflow:hidden}.app{height:100dvh;display:grid;grid-template-rows:64px 1fr}.top{display:flex;align-items:center;gap:18px;padding:0 20px;background:#11161c;border-bottom:1px solid var(--line);z-index:500}.brand{font-weight:850;letter-spacing:.04em;font-size:17px;white-space:nowrap}.brand b{color:var(--accent)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:5px 9px}.topright{margin-left:auto;display:flex;gap:8px}.layout{min-height:0;display:grid;grid-template-columns:290px 1fr}.side{background:var(--panel);border-right:1px solid var(--line);padding:16px;overflow:auto;z-index:400}.label{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:5px 0 10px}.gamegrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.game{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 8px;text-align:left;font-size:12px;cursor:pointer;min-height:42px}.game.active{border-color:var(--accent);background:#3a2023;box-shadow:inset 0 0 0 1px #ff454533}.game small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.divider{height:1px;background:var(--line);margin:17px 0}.search{width:100%;background:#0e1318;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:white;outline:none}.search:focus{border-color:var(--accent)}.layers{display:grid;gap:7px}.layer{display:flex;align-items:center;gap:9px;color:#d5dbe1;font-size:12px}.layer input{accent-color:var(--accent)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 11px;border-radius:9px;cursor:pointer;font-weight:650;font-size:12px}.btn:hover{border-color:#647180}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn:disabled{opacity:.4;cursor:not-allowed}.hint{font-size:11px;line-height:1.5;color:var(--muted)}.mapwrap{position:relative;min-width:0;min-height:0;background:#0a0d11}.maphead{position:absolute;top:14px;left:14px;right:14px;z-index:350;display:flex;align-items:center;gap:10px;pointer-events:none}.maptitle{background:#111820eF;border:1px solid var(--line);padding:10px 13px;border-radius:11px;box-shadow:0 8px 25px #0005;pointer-events:auto}.maptitle strong{display:block;font-size:13px}.maptitle span{font-size:10px;color:var(--muted)}.mapactions{margin-left:auto;display:flex;gap:7px;pointer-events:auto}.mapactions .btn{background:#111820ed}.mapbox{position:absolute;inset:0}#map{height:100%;width:100%;background:#171d23}.leaflet-container{background:#151b21;font:inherit}.leaflet-control-attribution{background:#111820cc!important;color:#9aa5af!important}.leaflet-control-attribution a{color:#e2e7ed!important}.leaflet-bar a{background:#161d25!important;color:white!important;border-color:#303a45!important}.status{position:absolute;bottom:14px;left:14px;z-index:350;background:#111820eF;border:1px solid var(--line);border-radius:9px;padding:8px 11px;color:var(--muted);font-size:10px;max-width:min(560px,calc(100% - 28px))}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#171e26;color:white}.leaflet-popup-content{font-size:12px}.pin{background:var(--accent);border:2px solid white;border-radius:50%;width:14px;height:14px;box-shadow:0 2px 8px #0009}.mobilebar{display:none}.notice{border:1px solid #493a2a;background:#292117;color:#e9c99b;border-radius:9px;padding:10px;font-size:11px;line-height:1.5}.leaflet-control-fullscreen{font-size:18px}
+@media(max-width:760px){.app{grid-template-rows:56px 1fr}.top{padding:0 13px}.tag{display:none}.layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{border-right:0;border-bottom:1px solid var(--line);padding:9px 12px;max-height:190px}.side .label{margin:3px 0 7px}.gamegrid{display:flex;overflow-x:auto;padding-bottom:3px}.game{min-width:116px;min-height:38px}.divider{margin:9px 0}.mobilecontrols{display:flex;gap:8px}.maphead{top:9px;left:9px;right:9px}.maptitle{padding:8px 10px}.mapactions .btn{padding:8px}.status{bottom:9px;left:9px}.side .desktop-only{display:none}}
+</style></head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><b>F3GZ</b> MAPS</div><div class="tag">COMMUNITY MAP EXPLORER</div><div class="topright"><button class="btn" id="resetTop">Reset view</button></div></header>
+<div class="layout">
+<aside class="side">
+<div class="label">Choose a game</div>
+<div class="gamegrid" id="games">
+<button class="game active" data-game="gta5">GTA V <small>Los Santos · 2013</small></button>
+<button class="game" data-game="online">GTA Online <small>Los Santos · Online</small></button>
+<button class="game" data-game="gta6">GTA VI <small>Leonida</small></button>
+<button class="game" data-game="gta4">GTA IV <small>Liberty City</small></button>
+<button class="game" data-game="sa">San Andreas <small>State map</small></button>
+<button class="game" data-game="vc">Vice City <small>1986</small></button>
+<button class="game" data-game="gta3">GTA III <small>Liberty City · 2001</small></button>
+<button class="game" data-game="gta2">GTA 2 <small>Anywhere City</small></button>
+<button class="game" data-game="gta1">GTA <small>Classic trilogy</small></button>
+<button class="game" data-game="london">GTA London <small>1969 / 1961</small></button>
+<button class="game" data-game="advance">GTA Advance <small>2000</small></button>
+<button class="game" data-game="chinatown">Chinatown Wars <small>Liberty City</small></button>
+<button class="game" data-game="lcs">Liberty City Stories <small>1998</small></button>
+<button class="game" data-game="vcs">Vice City Stories <small>1984</small></button>
+</div>
+<div class="divider"></div>
+<div class="label">Find a place</div><input class="search" id="search" placeholder="Search saved pins…">
+<div class="divider"></div>
+<div class="label">Map layers</div>
+<div class="layers" id="layers">
+<label class="layer"><input type="radio" name="style" value="atlas" checked> Atlas</label>
+<label class="layer"><input type="radio" name="style" value="satellite"> Satellite</label>
+<label class="layer"><input type="radio" name="style" value="grid"> Coordinate grid</label>
+</div>
+<div class="divider"></div>
+<div class="label">Map tools</div>
+<div class="row"><button class="btn primary" id="addPin">＋ Add pin</button><button class="btn" id="clearPins">Clear pins</button></div>
+<div class="row"><button class="btn" id="zoomIn">＋ Zoom in</button><button class="btn" id="zoomOut">− Zoom out</button><button class="btn" id="locate">◎ Center</button></div>
+<p class="hint" id="toolHint">Drag to move around · scroll or pinch to zoom · select Add pin, then tap the map to save a custom location. Your pins stay on this device.</p>
+<div class="divider"></div>
+<div class="notice" id="mapNotice">Map artwork belongs to its respective rights holders. This is an unofficial fan-made map viewer and is not affiliated with Rockstar Games.</div>
+</aside>
+<main class="mapwrap">
+<div class="maphead"><div class="maptitle"><strong id="mapName">Grand Theft Auto V</strong><span id="mapSub">Los Santos & Blaine County</span></div><div class="mapactions"><button class="btn" id="full">⛶ Fullscreen</button><button class="btn" id="reset">↺ Reset</button></div></div>
+<div class="mapbox"><div id="map"></div></div>
+<div class="status" id="status">Loading map tiles… · Tiles courtesy of VIRUXE community tile project. GTA artwork © Rockstar Games.</div>
+</main>
+</div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+const games={
+gta5:{name:'Grand Theft Auto V',sub:'Los Santos & Blaine County',center:[0,0],zoom:2,source:'viruxe',styles:{atlas:'https://viruxe.github.io/gtav-map-tiles/atlas/{z}/{x}-{y}.webp',satellite:'https://viruxe.github.io/gtav-map-tiles/satelite/{z}/{x}-{y}.webp',grid:'https://viruxe.github.io/gtav-map-tiles/grid/{z}/{x}-{y}.webp'}},
+online:{name:'Grand Theft Auto Online',sub:'Los Santos & Blaine County',center:[0,0],zoom:2,source:'same'},
+gta6:{name:'Grand Theft Auto VI',sub:'Leonida',external:'https://gtaintel.com/games/gta-6/map'},
+gta4:{name:'Grand Theft Auto IV',sub:'Liberty City',external:'https://gtaintel.com/games/gta-4/map'},
+sa:{name:'Grand Theft Auto: San Andreas',sub:'Los Santos · San Fierro · Las Venturas',external:'https://gtaintel.com/games/san-andreas/map'},
+vc:{name:'Grand Theft Auto: Vice City',sub:'Vice City',external:'https://gtaintel.com/games/vice-city/map'},
+gta3:{name:'Grand Theft Auto III',sub:'Liberty City',external:'https://gtaintel.com/games/gta-3/map'},
+gta2:{name:'Grand Theft Auto 2',sub:'Anywhere City',external:null},gta1:{name:'Grand Theft Auto',sub:'Liberty City · San Andreas · Vice City',external:null},london:{name:'GTA London',sub:'London, 1969 / 1961',external:null},advance:{name:'GTA Advance',sub:'Liberty City',external:null},chinatown:{name:'Chinatown Wars',sub:'Liberty City',external:null},lcs:{name:'Liberty City Stories',sub:'Liberty City',external:null},vcs:{name:'Vice City Stories',sub:'Vice City',external:null}};
+let current='gta5',style='atlas',layer=null,adding=false,pins=[],pinMarkers=[],baseCenter=[0,0],baseZoom=2;
+const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:5,zoomControl:false,attributionControl:true,worldCopyJump:false,zoomSnap:.25}).setView(baseCenter,baseZoom);
+L.control.zoom({position:'bottomright'}).addTo(map);
+function loadPins(){try{pins=JSON.parse(localStorage.getItem('f3gz-gta-pins')||'[]')}catch{pins=[]}}
+function savePins(){localStorage.setItem('f3gz-gta-pins',JSON.stringify(pins))}
+function drawPins(){pinMarkers.forEach(m=>map.removeLayer(m));pinMarkers=[];pins.filter(p=>p.game===current).forEach((p)=>{const icon=L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[14,14],iconAnchor:[7,7]});const m=L.marker([p.y,p.x],{icon}).addTo(map).bindPopup('<b>'+escapeHtml(p.name)+'</b><br><small>Saved on this device</small>');pinMarkers.push(m)})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setLayer(){if(layer)map.removeLayer(layer);const g=games[current];if(!g.styles){$('status').textContent='This game’s detailed map is available through the source link below; an integrated tile set has not been added yet.';return}const url=g.styles[style]||g.styles.atlas;layer=L.tileLayer(url,{minZoom:0,maxZoom:5,noWrap:true,attribution:'Map tiles © VIRUXE community project · GTA artwork © Rockstar Games'}).addTo(map);layer.on('tileerror',()=>{$('status').textContent='Some map tiles could not be loaded. Try another layer or check your connection.'});$('status').textContent='Interactive map · Drag to pan · Scroll or pinch to zoom · Tiles by VIRUXE community project.'}
+function selectGame(id){current=id;document.querySelectorAll('.game').forEach(b=>b.classList.toggle('active',b.dataset.game===id));const g=games[id];$('mapName').textContent=g.name;$('mapSub').textContent=g.sub;$('search').value='';adding=false;$('addPin').classList.remove('primary');$('toolHint').textContent='Drag to move around · scroll or pinch to zoom · select Add pin, then tap the map to save a custom location. Your pins stay on this device.';if(g.external){setLayer();$('status').innerHTML='This map is not yet integrated into the F3GZ viewer. <a href="'+g.external+'" target="_blank" rel="noopener" style="color:#ff7770">Open the community map ↗</a>';map.setView([0,0],2)}else if(g.styles){style='atlas';document.querySelector('input[name="style"][value="atlas"]').checked=true;setLayer();map.setView([0,0],2)}else{if(layer){map.removeLayer(layer);layer=null}$('status').textContent='Map tiles for this classic title are not integrated yet. The game is listed and ready for its map data.';map.setView([0,0],2)}drawPins()}
+document.querySelectorAll('.game').forEach(b=>b.addEventListener('click',()=>selectGame(b.dataset.game)));
+document.querySelectorAll('input[name="style"]').forEach(i=>i.addEventListener('change',()=>{style=i.value;setLayer()}));
+$('addPin').onclick=()=>{if(!games[current].styles){$('status').textContent='Custom pins are available once this game’s map tiles are integrated.';return}adding=!adding;$('addPin').classList.toggle('primary',adding);$('toolHint').textContent=adding?'Tap anywhere on the map to place a pin.':'Drag to pan and zoom as usual.'};
+map.on('click',e=>{if(!adding)return;const name=prompt('Name this location:');if(!name||!name.trim())return;pins.push({game:current,x:e.latlng.lng,y:e.latlng.lat,name:name.trim()});savePins();drawPins();adding=false;$('addPin').classList.remove('primary')});
+$('clearPins').onclick=()=>{if(!confirm('Clear all saved pins from this device?'))return;pins=pins.filter(p=>p.game!==current);savePins();drawPins()};
+$('zoomIn').onclick=()=>map.zoomIn();$('zoomOut').onclick=()=>map.zoomOut();$('locate').onclick=()=>map.setView(baseCenter,baseZoom);$('reset').onclick=$('resetTop').onclick=()=>{map.setView(baseCenter,baseZoom);map.setZoom(2)};
+$('full').onclick=()=>{const el=$('.mapwrap');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
+$('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();const p=pins.find(x=>x.game===current&&x.name.toLowerCase().includes(q));if(p&&q){map.setView([p.y,p.x],Math.max(map.getZoom(),3));const m=pinMarkers.find(x=>x.getLatLng().lat===p.y&&x.getLatLng().lng===p.x);m?.openPopup()}});
+loadPins();selectGame('gta5');setTimeout(()=>map.invalidateSize(),200);
+})();
+</script></body></html>
