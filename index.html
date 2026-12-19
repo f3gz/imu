@@ -376,6 +376,41 @@ header:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;backg
 #f3gzChristmasSnow{position:fixed;inset:0;width:100%;height:100%;z-index:18;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#f3gzChristmasSnow{display:none}}
 
+
+/* F3GZ CHRISTMAS BUTTON + GLITCH LOGO */
+.logo:after{content:none!important}
+.logo svg{transform-origin:left center;animation:f3gzLogoGlitch 7s infinite;filter:drop-shadow(2px 0 rgba(255,45,75,.45)) drop-shadow(-2px 0 rgba(0,220,255,.35))}
+.logo .f3gz-logo-shadow{fill:#54a9ff}
+.logo .f3gz-logo-text{fill:#54a9ff;stroke:#08111f;stroke-width:2.2px}
+@keyframes f3gzLogoGlitch{
+  0%,91%,93%,95%,100%{transform:translate(0,0) skewX(0);filter:drop-shadow(2px 0 rgba(255,45,75,.35)) drop-shadow(-2px 0 rgba(0,220,255,.3))}
+  91.5%{transform:translate(2px,-1px) skewX(-2deg);filter:drop-shadow(4px 0 #ff3158) drop-shadow(-4px 0 #00eaff)}
+  92%{transform:translate(-2px,1px) skewX(2deg)}
+  92.5%{transform:translate(1px,0) skewX(-1deg)}
+  94%{transform:translate(-1px,0) skewX(1deg);filter:drop-shadow(3px 0 #ff3158) drop-shadow(-3px 0 #00eaff)}
+}
+.nav-menu-toggle{
+ position:relative;isolation:isolate;overflow:visible;
+ min-height:54px;padding:13px 20px 12px;border:1px solid #4c0300;border-radius:15px;
+ color:#fff;font-weight:800;letter-spacing:.01em;text-shadow:0 1px 2px #000c;
+ background:linear-gradient(180deg,#b83b30 0%,#7c1715 58%,#510b0b 100%);
+ box-shadow:inset 1px 1px 0 #ffffff45,inset 0 0 7px #d94b3b,inset 0 25px 32px -20px #f16b54,0 5px 14px #0008;
+ transition:background .25s,box-shadow .25s,transform .15s;
+}
+.nav-menu-toggle:before{
+ content:"";position:absolute;left:-3px;right:-2px;top:-8px;height:19px;z-index:-1;
+ border-radius:15px 15px 8px 8px;
+ background:linear-gradient(180deg,#fff 0%,#e8f5ff 48%,#a9d8ed 100%);
+ clip-path:polygon(0 45%,8% 25%,16% 42%,25% 12%,35% 35%,45% 5%,56% 34%,67% 9%,77% 37%,88% 14%,100% 42%,100% 100%,0 100%);
+ filter:drop-shadow(0 2px 2px #0008);
+}
+.nav-menu-toggle:after{content:"";position:absolute;right:12px;top:-12px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:-9px 4px 0 -2px #dcefff,7px 8px 0 -3px #dcefff;opacity:.95;pointer-events:none}
+.nav-menu-toggle:hover{background:linear-gradient(180deg,#d34a3e,#941e1a 60%,#650e0d);border-color:#ff9c87;box-shadow:inset 1px 1px 0 #ffffff55,inset 0 0 9px #ff6b55,0 7px 19px #0009;transform:translateY(-1px)}
+.nav-menu-toggle:active{transform:translateY(1px);box-shadow:inset 0 3px 9px #390706,0 2px 5px #0008}
+.nav-menu-toggle .menu-chevron{font-size:12px}
+@media(prefers-reduced-motion:reduce){.logo svg{animation:none}.nav-menu-toggle{transition:none}}
+@media(max-width:620px){.nav-menu-toggle{min-height:48px;padding:11px 14px}.logo svg{width:min(100%,290px)}}
+
 </style>
 </head>
 <body class="auth-locked">
