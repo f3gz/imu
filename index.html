@@ -1437,43 +1437,46 @@ adminNav.onclick=()=>{if(!isAdmin)return;document.querySelectorAll(".section").f
 
 
 <script>
-/* F3GZ NEW YEAR FIREWORKS — random colourful canvas bursts */
+/* F3GZ NEW YEAR FIREWORKS — lightweight, capped canvas animation */
 (()=>{
  const canvas=document.getElementById("f3gzNewYearFireworks");
  if(!canvas||localStorage.getItem("f3gz_fireworks")!=="on"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
- let w=0,h=0,raf=0,last=0,rockets=[],particles=[],nextLaunch=0;
+ let w=0,h=0,raf=0,last=0,lastRender=0,rockets=[],particles=[],nextLaunch=0;
  const colours=["#ff4d6d","#ffd166","#4cc9f0","#a78bfa","#80ed99","#ff8fab","#ffffff","#ff9f1c"];
- const resize=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)};
+ const MAX_PARTICLES=180,FRAME_MS=1000/30;
+ const resize=()=>{const d=Math.min(devicePixelRatio||1,1);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)};
  const burst=(x,y,color)=>{
-   const count=42+Math.floor(Math.random()*34),power=1.5+Math.random()*3;
-   for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,v=(.45+Math.random()*.9)*power;particles.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*35,max:90,size:1.2+Math.random()*1.7,color,twinkle:Math.random()})}
+   const count=26+Math.floor(Math.random()*13),power=1.4+Math.random()*2.2;
+   for(let i=0;i<count&&particles.length<MAX_PARTICLES;i++){
+     const a=Math.random()*Math.PI*2,v=(.45+Math.random()*.9)*power;
+     particles.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:38+Math.random()*22,size:1+Math.random()*1.1,color});
+   }
  };
  const launch=()=>{
    const x=w*(.12+Math.random()*.76),targetY=h*(.16+Math.random()*.48),color=colours[Math.floor(Math.random()*colours.length)];
-   rockets.push({x,y:h+8,tx:x+(Math.random()-.5)*90,ty:targetY,speed:5+Math.random()*2.5,color,trail:[]});
+   rockets.push({x,y:h+8,tx:x+(Math.random()-.5)*70,ty:targetY,speed:5+Math.random()*2,color});
  };
  const draw=t=>{
    raf=0;if(document.hidden)return;
-   const dt=Math.min(2,(t-last)/16.67||1);last=t;
+   if(t-lastRender<FRAME_MS){raf=requestAnimationFrame(draw);return}
+   const dt=Math.min(2,(t-lastRender)/(1000/60)||1);lastRender=t;
    ctx.clearRect(0,0,w,h);
-   if(t>nextLaunch&&rockets.length<3){launch();nextLaunch=t+650+Math.random()*1050}
+   if(t>nextLaunch&&rockets.length<2){launch();nextLaunch=t+1100+Math.random()*700}
    for(let i=rockets.length-1;i>=0;i--){
      const r=rockets[i],dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy),step=r.speed*dt;
-     r.trail.push({x:r.x,y:r.y});if(r.trail.length>7)r.trail.shift();
      if(dist<=step){burst(r.x,r.y,r.color);rockets.splice(i,1);continue}
      r.x+=dx/dist*step;r.y+=dy/dist*step;
-     ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-dx/dist*8,r.y-dy/dist*8);ctx.strokeStyle=r.color;ctx.lineWidth=2;ctx.shadowBlur=12;ctx.shadowColor=r.color;ctx.stroke();ctx.shadowBlur=0;
+     ctx.globalAlpha=.8;ctx.strokeStyle=r.color;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-dx/dist*7,r.y-dy/dist*7);ctx.stroke();
    }
    for(let i=particles.length-1;i>=0;i--){
      const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.035*dt;p.vx*=Math.pow(.985,dt);p.vy*=Math.pow(.985,dt);p.life-=dt;
      if(p.life<=0){particles.splice(i,1);continue}
-     const alpha=Math.min(1,p.life/22)*(.78+.22*Math.sin(t*.018+p.twinkle*8));
-     ctx.globalAlpha=alpha;ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.shadowBlur=8;ctx.shadowColor=p.color;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+     ctx.globalAlpha=Math.min(1,p.life/16);ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
    }
-   ctx.globalAlpha=1;ctx.shadowBlur=0;raf=requestAnimationFrame(draw);
+   ctx.globalAlpha=1;raf=requestAnimationFrame(draw);
  };
- const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}};
+ const start=()=>{if(!raf&&!document.hidden){lastRender=performance.now()-FRAME_MS;raf=requestAnimationFrame(draw)}};
  const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0};
  resize();start();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
 })();
