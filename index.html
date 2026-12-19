@@ -589,20 +589,20 @@ body>header .nav-menu{z-index:50}
   body>header .nav-menu-toggle{padding:7px 8px!important;font-size:11px!important}
 }
 
-/* -- f3gz project -- uploaded Christmas logo, regular header sizing */
+/* -- f3gz project -- restore original theme-reactive text logo */
 body>header{min-height:66px!important;padding:8px 16px!important}
-body>header .logo{display:flex!important;align-items:center!important;flex:0 1 300px!important;width:auto!important;max-width:300px!important;min-width:0!important;line-height:0!important}
-body>header .logo img{display:block!important;width:100%!important;max-width:280px!important;height:48px!important;max-height:48px!important;object-fit:contain!important;object-position:left center!important}
+body>header .logo{display:block!important;flex:0 1 280px!important;width:280px!important;max-width:280px!important;min-width:0!important;line-height:0!important}
+body>header .logo svg{display:block!important;width:100%!important;max-width:280px!important;height:auto!important;max-height:44px!important;overflow:visible!important;animation:none!important;filter:none!important;transform:none!important}
+body>header .logo .f3gz-logo-shadow,body>header .logo .f3gz-logo-text{fill:var(--accent)!important;stroke:color-mix(in srgb,var(--accent) 25%,#111)!important}
 @media(max-width:620px){
  body>header{min-height:54px!important;padding:6px 10px!important}
- body>header .logo{flex:1 1 auto!important;max-width:185px!important}
- body>header .logo img{width:100%!important;max-width:185px!important;height:36px!important;max-height:36px!important}
+ body>header .logo{flex:1 1 auto!important;width:auto!important;max-width:185px!important}
+ body>header .logo svg{width:100%!important;max-width:185px!important;max-height:32px!important}
 }
 @media(max-width:360px){
  body>header .logo{max-width:150px!important}
- body>header .logo img{max-width:150px!important;height:32px!important;max-height:32px!important}
+ body>header .logo svg{max-width:150px!important;max-height:28px!important}
 }
-
 </style>
 </head>
 <body class="auth-locked">
@@ -614,7 +614,7 @@ body>header .logo img{display:block!important;width:100%!important;max-width:280
 
 
 <header>
-<a class="logo" href="https://f3gz.github.io/imu/" aria-label="F3GZ home"><img src="assets/Festive%20Chrome%20F3GZ%20Logo.png" alt="F3GZ Christmas logo"></a><nav id="topNav">
+<a class="logo" href="https://f3gz.github.io/imu/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io/imu</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io/imu</text></svg></a><nav id="topNav">
 
 <button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><span>☰</span> Menu <span class="menu-chevron">⌄</span></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
