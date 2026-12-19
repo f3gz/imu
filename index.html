@@ -438,6 +438,13 @@ body{padding-top:var(--f3gz-header-height,96px)}
 }
 @media(prefers-reduced-motion:reduce){.card:after{animation:none!important}}
 
+
+/* F3GZ CHRISTMAS VISIBILITY FIX */
+header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:30;overflow:visible}
+#f3gzChristmasLights{position:absolute!important;left:0;right:0;top:0;height:28px;z-index:1!important;pointer-events:none}
+header .logo,header nav{position:relative;z-index:2}
+.card:after{content:none!important;display:none!important}
+
 </style>
 </head>
 <body class="auth-locked">
@@ -445,9 +452,10 @@ body{padding-top:var(--f3gz-header-height,96px)}
 <div id="f3gzDialogHost"></div>
 <audio id="f3gzRadioAudio" preload="none" loop></audio>
 <canvas id="f3gzChristmasSnow" aria-hidden="true"></canvas>
-<div id="f3gzChristmasLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<header><div class="logo" role="img" aria-label="f3gz.github.io/imu"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io/imu</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io/imu</text></svg></div><nav id="topNav">
+
+<header>
+<div id="f3gzChristmasLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="logo" role="img" aria-label="f3gz.github.io/imu"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io/imu</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io/imu</text></svg></div><nav id="topNav">
 
 <button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><span>☰</span> Menu <span class="menu-chevron">⌄</span></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
