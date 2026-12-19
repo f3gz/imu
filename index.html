@@ -482,6 +482,64 @@ body>header #f3gzChristmasLights{
   z-index:1!important;
 }
 body>header>.logo,body>header>nav{position:relative;z-index:2}
+
+/* -- f3gz project -- compact, pinned header */
+header{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  margin:0!important;
+  transform:none!important;
+  z-index:10000!important;
+  display:flex!important;
+  align-items:center!important;
+}
+@media(max-width:620px){
+  header{
+    min-height:52px!important;
+    height:auto!important;
+    padding:5px 10px!important;
+    gap:8px!important;
+    flex-wrap:nowrap!important;
+    justify-content:space-between!important;
+  }
+  header .logo{
+    flex:1 1 0!important;
+    width:auto!important;
+    max-width:190px!important;
+    min-width:0!important;
+    line-height:0!important;
+  }
+  header .logo svg{
+    display:block!important;
+    width:100%!important;
+    max-width:190px!important;
+    height:auto!important;
+    max-height:30px!important;
+  }
+  header nav{
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+  }
+  header .nav-menu-toggle{
+    min-height:38px!important;
+    padding:7px 10px!important;
+    gap:6px!important;
+    border-radius:11px!important;
+    font-size:12px!important;
+    white-space:nowrap!important;
+  }
+  header #f3gzChristmasLights{height:19px!important}
+}
+@media(max-width:360px){
+  header .logo{max-width:155px!important}
+  header .logo svg{max-width:155px!important}
+  header .nav-menu-toggle{padding:7px 8px!important;font-size:11px!important}
+}
+
 </style>
 </head>
 <body class="auth-locked">
