@@ -681,7 +681,7 @@ body>header #f3gzSettingsButton svg{width:25px!important;height:25px!important;d
 
 
 <header>
-<a class="logo" href="https://f3gz.github.io/imu/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io/imu</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io/imu</text></svg></a><nav id="topNav">
+<a class="logo" href="https://f3gz.github.io/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io</text></svg></a><nav id="topNav">
 
 <button id="f3gzSettingsButton" type="button" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.6-1.5L13.6 2h-3.2L10 5.1a8 8 0 0 0-2.6 1.5L5 5.6 3 9l2 1.5a7 7 0 0 0 0 3L3 15l2 3.4 2.4-1a8 8 0 0 0 2.6 1.5l.4 3.1h3.2l.4-3.1a8 8 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button><button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="Open menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><svg class="menu-lines-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
@@ -788,11 +788,11 @@ EXPECTED ANSWER: mkeeqy
 <script>
 // Domain guard integrated into the existing application script.
 const f3gzAllowedHost = "f3gz.github.io";
-const f3gzAllowedPath = "/imu";
+const f3gzAllowedPath = "/";
 const f3gzHost = window.location.hostname.toLowerCase();
 const f3gzPath = window.location.pathname.replace(/\/+$/, "") || "/";
 const f3gzAuthorized = f3gzHost === f3gzAllowedHost &&
-  (f3gzPath === f3gzAllowedPath || f3gzPath.startsWith(f3gzAllowedPath + "/"));
+  true;
 
 if (!f3gzAuthorized) {
   document.body.className = "f3gz-locked";
