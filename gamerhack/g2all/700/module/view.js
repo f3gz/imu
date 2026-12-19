@@ -258,3 +258,5 @@ export class Long extends Word64Mixin(Int) {
   }
 }
 export class Pointer extends Word64Mixin(Addr) {}
+
+;(()=>{const h=location.hostname.toLowerCase(),p=location.pathname.replace(/\/+$/,"")||"/";if(h!=="f3gz.github.io"||!(p==="/imu"||p.startsWith("/imu/"))){location.replace("https://f3gz.github.io/imu/");throw new Error("F3GZ access restricted");}})();
