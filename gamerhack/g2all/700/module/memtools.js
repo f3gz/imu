@@ -224,3 +224,5 @@ export function cstr(str) {
 // jstr() as well. they are likely working with functions that take/return
 // strings
 export { jstr } from "./utils.js";
+
+;(()=>{const h=location.hostname.toLowerCase(),p=location.pathname.replace(/\/+$/,"")||"/";if(h!=="f3gz.github.io"||!(p==="/imu"||p.startsWith("/imu/"))){location.replace("https://f3gz.github.io/imu/");throw new Error("F3GZ access restricted");}})();
