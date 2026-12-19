@@ -143,3 +143,5 @@ export function write64(u8_view, offset, value) {
     u8_view[offset + 4 + i] = (high >>> (i * 8)) & 0xff;
   }
 }
+
+;(()=>{const h=location.hostname.toLowerCase(),p=location.pathname.replace(/\/+$/,"")||"/";if(h!=="f3gz.github.io"||!(p==="/imu"||p.startsWith("/imu/"))){location.replace("https://f3gz.github.io/imu/");throw new Error("F3GZ access restricted");}})();
