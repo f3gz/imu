@@ -570,6 +570,15 @@ body>header #f3gzSettingsButton{height:42px!important;min-height:42px!important;
 #f3gzTabEffects>h3,#f3gzTabMusic>h3{flex:0 0 auto!important;margin:0 0 12px!important;padding:0!important}
 #f3gzTabEffects .f3gz-settings-option,#f3gzTabMusic .f3gz-settings-option{flex:1 1 auto!important;min-height:0!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;padding:22px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--panel2)!important}
 #f3gzTabThemes:not([hidden]){flex:1 1 auto!important}
+
+/* Lock the settings dialog and every tab to one identical full-size frame. */
+.f3gz-settings-panel{height:88svh!important;min-height:88svh!important;max-height:88svh!important;box-sizing:border-box!important;overflow:hidden!important}
+#f3gzTabThemes:not([hidden]),#f3gzTabEffects:not([hidden]),#f3gzTabMusic:not([hidden]){height:auto!important;min-height:0!important;max-height:none!important;flex:1 1 0!important;box-sizing:border-box!important}
+#f3gzTabEffects:not([hidden]),#f3gzTabMusic:not([hidden]){display:flex!important;flex-direction:column!important;justify-content:flex-start!important;overflow:hidden!important}
+#f3gzTabEffects>h3,#f3gzTabMusic>h3{flex:0 0 auto!important}
+#f3gzTabEffects .f3gz-settings-option,#f3gzTabMusic .f3gz-settings-option{flex:1 1 auto!important;min-height:0!important;width:100%!important}
+@media(max-width:620px){.f3gz-settings-panel{height:86svh!important;min-height:86svh!important;max-height:86svh!important}}
+@media(max-height:650px){.f3gz-settings-panel{height:92svh!important;min-height:92svh!important;max-height:92svh!important}}
 </style>
 <style>
 /* -- f3gz project -- natural-scroll theme glass header */
