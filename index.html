@@ -364,12 +364,25 @@ button,input,textarea,select{font-family:"Plus Jakarta Sans","DM Sans",sans-seri
 #f3gzMusicToggle{display:flex;align-items:center;gap:10px}
 #f3gzMusicToggle svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #f3gzMusicToggle .music-state{margin-left:auto;font-size:11px;color:var(--muted)}
+
+/* F3GZ CHRISTMAS MODE — lightweight seasonal layer */
+header{position:sticky}
+header:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#d93645 0 25%,#f4d36d 25% 50%,#2b9a68 50% 75%,#d93645 75%);opacity:.9;pointer-events:none}
+.logo{position:relative}
+.logo:after{content:"🎅";position:absolute;right:-9px;top:-13px;font-size:22px;line-height:1;filter:drop-shadow(0 2px 5px #0008);transform:rotate(12deg);pointer-events:none}
+.nav-menu-toggle:after{content:"🎄";font-size:15px;margin-left:1px}
+.hero-modern{border-color:color-mix(in srgb,var(--accent) 32%,#2b9a68 30%);background:radial-gradient(ellipse at 85% 8%,rgba(43,154,104,.14),transparent 40%),radial-gradient(ellipse at 5% 95%,rgba(217,54,69,.13),transparent 42%),linear-gradient(135deg,#171d2a 0%,#101620 55%,#17131b 100%)}
+.card,.panel,.notice{box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#f3gzChristmasSnow{position:fixed;inset:0;width:100%;height:100%;z-index:18;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#f3gzChristmasSnow{display:none}}
+
 </style>
 </head>
 <body class="auth-locked">
 <div id="f3gzToastHost" aria-live="polite" aria-atomic="false"></div>
 <div id="f3gzDialogHost"></div>
 <audio id="f3gzRadioAudio" preload="none" loop></audio>
+<canvas id="f3gzChristmasSnow" aria-hidden="true"></canvas>
 
 <header><div class="logo" role="img" aria-label="f3gz.github.io/imu"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io/imu</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io/imu</text></svg></div><nav id="topNav">
 
@@ -1138,6 +1151,17 @@ adminNav.onclick=()=>{if(!isAdmin)return;document.querySelectorAll(".section").f
 
 
 
+
+
+<script>
+/* F3GZ CHRISTMAS SNOW — small canvas, no images or dependencies */
+(()=>{const canvas=document.getElementById("f3gzChristmasSnow");if(!canvas||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;let w=0,h=0,flakes=[],raf=0,last=0;
+const resize=()=>{const d=Math.min(window.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);const count=Math.min(64,Math.max(22,Math.round(w/20)));flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.1,v:.35+Math.random()*.85,drift:(Math.random()-.5)*.45,a:.35+Math.random()*.5,phase:Math.random()*6.28}))};
+const draw=t=>{raf=0;if(document.hidden)return;const dt=Math.min(2,(t-last)/16.67||1);last=t;ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.v*dt;f.x+= (f.drift+Math.sin(t*.00045+f.phase)*.22)*dt;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5;ctx.globalAlpha=f.a;ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;raf=requestAnimationFrame(draw)};
+const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}};const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0};resize();start();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>document.hidden?stop():start());})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@fluritheme/santa-sleigh@1/dist/santa-sleigh.global.js" data-auto data-options='{"interval":55,"firstDelay":4,"presents":0,"size":0.9,"direction":"both","zIndex":19}'></script>
 
 </body>
 </html>
